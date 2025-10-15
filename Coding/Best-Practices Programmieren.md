@@ -212,7 +212,7 @@ DRY ist jedoch kein Dogma.
 
   </details>
 
-#### Typische Ausnahmen für DRY:
+**Typische Ausnahmen für DRY:**  
 - Lesbarkeit & Flexibilität: Kleine Duplikate vermeiden unnötige (Datei-)Sprünge im Code und ermöglichen funktionsspezifische Anpassungen. Es ist also ok, ähnliche Helfer-Funktionen in verschiedenen Skripten zu duplizieren.
 - „Rule of Three“: Erst ab der dritten Wiederholung abstrahieren. Kein over-engineering!
 - Einmal-Skripte/Migrationen: Kurze Lebensdauer rechtfertigt Copy-&-Paste.
@@ -234,13 +234,13 @@ DRY ist jedoch kein Dogma.
 > ***Dokumentation** = _Was_ erledigt das Programm (*Spezifikation*) und _Wie_ (Implementation)?
 
 
----
 
-> **Grundsätzlich:**
+
+> **Grundsätzlich:**  
 > 1. Code muss *auch ohne Kommentare* selbsterklärend sein (Intuitive Benennung & einleuchtende Struktur).
 > 2. Nutze Kommentare, Docstrings, README.md, etc. ausschließlich um die **Spezifikation** und **komplexe Implementation** zu erklären.
 
----
+
 
 
 
@@ -310,7 +310,7 @@ DRY ist jedoch kein Dogma.
 
 <br>
 
-# Organisation von Projekten
+# Softwareprojekt Standards
 
 
 
@@ -318,7 +318,7 @@ DRY ist jedoch kein Dogma.
 
 <br>
 
----
+
 
 > **Grundsätzliche Ziele:**
 > 1. Komfortable Wartung
@@ -327,7 +327,7 @@ DRY ist jedoch kein Dogma.
 > 4. Sicherer Umgang mit sensiblen Daten (`.env`)
 > 5. Zusammenarbeit (Standards)
 
----
+
 
 **Wozu?**  
 - Professionalität: *Einhalten der 'best practices' gehört zum guten Ton*.
@@ -336,10 +336,11 @@ DRY ist jedoch kein Dogma.
 - Unterstützung beliebter Tools (`uv`).
 - Zusammenarbeit innerhalb & außerhalb des Teams: *Code wird nutzbar für alle Entwickler weltweit*.
 
+<!--- ------------------------------------------------------------- --->
 
-<br>
+<br><br>
 
-## Python-Projektstandards
+## Pythonprojekt Standards
 
 **PEP & PyPA-Standards:**  
 >***PEP** = Python Enhancement Proposal: Standards, die von der
@@ -368,10 +369,14 @@ Packaging-Standards kümmert.
 | [PyPA: src-Layout] | `./src/mein_modul` | Ordnerstruktur mit bester Kompatibilität zu `pyproject.toml`, `pytest` und templates | flaches Layout |
 
 
-<!--- ------------------------------------------------------------- -->
-<br>
 
-### [PEP 621]: `pyproject.toml` 
+
+<br><br>
+<!--- ------------------------------------------------------------ --->
+
+
+
+**[PEP 621]: `pyproject.toml`**
 
 Moderne Python-Projekte bevorzugen `pyproject.toml` als zentrale
 Konfigurationsdatei. Sie unterstützt enorm viele Features, benötigt aber
@@ -456,10 +461,10 @@ pip install -e ./mein_projekt[dev]  # Installiert dev-Abhängigkeiten
 pip install mein_projekt
 ```
 
-<!--- ------------------------------------------------------------- -->
-<br>
+<br><br>
+<!--- ------------------------------------------------------------ --->
 
-### [PEP 660]: Editable Install
+**[PEP 660]: Editable Install**
 
 Bei einer Installation mit `pip install -e .` (Editable Mode)
 bleibt der Quellcode im Projektverzeichnis, statt in `.venv/lib/site-packages`
@@ -477,12 +482,10 @@ pip install .     # Normale Installation: Dateien werden in .venv/lib/site-packa
 
 
 
-<!--- ------------------------------------------------------------- -->
-<br>
+<br><br>
+<!--- ------------------------------------------------------------ --->
 
-
-
-### [PEP 751]: Lock-Dateien
+**[PEP 751]: Lock-Dateien**
 
 Lock-Dateien sind Momentaufnahmen aller installierten Pakete mit *exakten Versionen und Quellen*.  
 - **Vorteile:**
@@ -526,12 +529,11 @@ Da das Format noch jung ist, existieren verschiedene (ältere) Lock-Formate:
 - Problematische Abhängigkeit identifizieren und version in `pyproject.toml` fixieren.
 
 
-<!--- ------------------------------------------------------------- -->
+<br><br>
+<!--- ------------------------------------------------------------ --->
 
 
-<br>
-
-### [PyPA: src-Layout]
+**[PyPA: src-Layout]**
 
 ```bash
 # src layout (empfohlen)           # flaches Layout (riskant)
@@ -602,12 +604,8 @@ komplizierter machen.
 | [`direnv`] | Automatisches Laden / Entladen von Umgebungsvariablen pro Verzeichnis via `.envrc` | Projekt-spezifische Umgebungen sauber halten, .env unauffällig integrieren |
 | [`just`] | Kommando­runner (Make-ähnlich), definiert wiederkehrende Tasks in `justfile`  | Einheitliche, dokumentierte Befehle (z. B. `just test`, `just lint`) für Entwickler & CI |
 
-<br>
-
----
+<br><br>
 <!--- ------------------------------------------------------------ --->
-<br>
-
 
 **[`uv`] — Eine Revolution für Python Paket-Management..?**
 
@@ -659,12 +657,8 @@ vollständig ersetzt.
   - Umstellung (geht schnell, bekannte `pip` syntax)
 
 
-<br>
-
----
+<br><br>
 <!--- ------------------------------------------------------------ --->
-<br>
-
 
 **[`direnv`] — Automatische Umgebungsvariablen pro Verzeichnis**
 
@@ -703,13 +697,8 @@ vollständig ersetzt.
   - Wird eine `.envrc`-Datei in einem übergeordneten Verzeichnis geändert, kann das unter Umständen automatisch in untergeordneten Pfaden übernommen werden (ohne neues `allow`).
 
 
-<br>
-
----
+<br><br>
 <!--- ------------------------------------------------------------ --->
-<br>
-
-
 
 
 **[`just`] — Wiederkehrende Tasks dokumentiert und einheitlich ausführen**
