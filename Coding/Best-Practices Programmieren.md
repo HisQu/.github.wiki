@@ -14,34 +14,13 @@
 -->
 
 
-
-# Best-Practices für das Programmieren
-
-
-### Inhaltsverzeichnis
-
-<!-- toc -->
-
-1. [Planung vs. Prototyping](#planung-vs-prototyping)
-2. [Code-Stil](#code-stil)
-3. [Dokumentation](#dokumentation)
-4. [Organisation von (Python)-Projekten](#organisation-von-python-projekten)
-5. [Empfohlene Tools](#empfohlene-tools)
-6. [`git` Repositories](#git-repositories)
-
-<!-- tocstop -->
-<!-- /toc -->
-
-
-
-
 <!--- ------------------------------------------------------------- -->
 <!--- ------------------------------------------------------------- -->
 <!--- ------------------------------------------------------------- -->
 
 <br>
 
-## Planung vs. Prototyping
+# Planung vs. Prototyping
 Manchmal tendiert man dazu schnell zu programmieren und währenddessen zu
 überlegen. Ein Problem entsteht jedoch wenn man etwas am Anfang hätte
 bedenken müssen, es aber vegaß. Die Lösung meist: Umschreiben des Codes.
@@ -90,7 +69,7 @@ funktioniert.
 <!--- ------------------------------------------------------------- -->
 <!--- ------------------------------------------------------------- -->
 
-## Code-Stil
+# Code-Stil
 
 ### Was ist überhaupt *"Schöner"* Code ..?!
 
@@ -253,7 +232,7 @@ def train_model(df: pd.DataFrame):
 
 <br>
 
-## Dokumentation
+# Dokumentation
 
 
 > ***Dokumentation** = _Was_ erledigt das Programm (*Spezifikation*) und _Wie_ (Implementation)?
@@ -337,7 +316,7 @@ fn get_json_parse_tree(id: usize, store: State<ParseInfoStore>) -> Result<serde_
 
 <br>
 
-## Organisation von (Python)-Projekten
+# Organisation von (Python)-Projekten
 
 
 
@@ -610,7 +589,8 @@ myproject/                          myproject/
 <!--- ------------------------------------------------------------- -->
 <br>
 
-## Empfohlene Tools
+
+# Empfohlene Tools
 
 Das sind nicht unbedingt Standards, aber sehr zu empfehlen, weil sie,
 Platform-unabhängig (shell, powershel), robust und beliebt in der
@@ -804,7 +784,8 @@ Das hier ist mir zu viel Text, wenig Aussage: Keiner ht Zeit, das alles zu lesen
 Ein sauber strukturiertes Repository ist die Grundlage für einen effizienten Workflow und den sicheren Umgang mit Projektressourcen. Die folgenden Abschnitte zeigen, wie durch klare Projektstrukturen und den verantwortungsvollen Umgang mit sensiblen Daten eine zuverlässige Arbeitsbasis geschaffen wird.
 --->
 
-## `git` Repositories
+
+# `git` Repositories
 
 
 
