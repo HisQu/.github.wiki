@@ -140,84 +140,82 @@ als 1 Minute</u> brauchst, um **deine eigene Funktion** zu verstehen, ist der Co
 
 <br>
 
-**DRY -- Don't repeat yourself**  
-Code-Wiederholungen sind problematisch, weil ein Bug für jede Wiederholung
+**DRY — Don't Repeat Yourself**  
+- Code-Wiederholungen sind problematisch, weil ein Bug für jede Wiederholung
 korrigiert werden müsste. 
-DRY ist jedoch kein Dogma.
+- DRY ist jedoch kein Dogma.
+- **Beispiele:**
 
+  - <details>
+      <summary><u>Small Helper Functions (JS)</u></summary>
 
-**Beispiele:**
+    ```javascript
+    // UGLY:
+    // two endpoints, same email regex duplicated
+    if (!/^[\w.-]+@\w+\.\w{2,}$/.test(req.body.email)) { … }
+    …
+    if (!/^[\w.-]+@\w+\.\w{2,}$/.test(profile.email)) { … }
 
-- <details>
-    <summary><u>Small Helper Functions (JS)</u></summary>
+    // Better:
+    const isEmail = e => /^[\w.-]+@\w+\.\w{2,}$/.test(e);
 
-  ```javascript
-  // UGLY:
-  // two endpoints, same email regex duplicated
-  if (!/^[\w.-]+@\w+\.\w{2,}$/.test(req.body.email)) { … }
-  …
-  if (!/^[\w.-]+@\w+\.\w{2,}$/.test(profile.email)) { … }
-
-  // Better:
-  const isEmail = e => /^[\w.-]+@\w+\.\w{2,}$/.test(e);
-
-  if (!isEmail(req.body.email)) { … }
-  …
-  if (!isEmail(profile.email)) { … }
-  ```
-</details>
-
-- <details>
-  <summary><u>Decorator (Python)</u></summary>
-
-  ```python
-  # === UGLY: =====================================
-
-  def clean_data(df: pd.DataFrame) -> pd.DataFrame:
-      start = time.perf_counter()               # repeated !!!
-      df = df.dropna().reset_index(drop=True)   # placeholder workload
-      print(f"[timing] clean_data took {time.perf_counter() - start:.3f}s")  # repeated
-      return df
-
-  def train_model(df: pd.DataFrame):
-      start = time.perf_counter()               # repeated !!!
-      # … heavy ML training happens here …
-      print(f"[timing] train_model took {time.perf_counter() - start:.3f}s")  # repeated
-      return "model-obj"
-
-
-  # === BETTER: ===================================
-
-  from functools import wraps
-
-  def timed(fn):
-      """Generic wrapper: one place, one truth."""
-      @wraps(fn)
-      def wrapper(*args, **kwargs):
-          start = time.perf_counter()
-          result = fn(*args, **kwargs)
-          print(f"[timing] {fn.__name__} took {time.perf_counter() - start:.3f}s")
-          return result
-      return wrapper
-
-  @timed
-  def clean_data(df: pd.DataFrame) -> pd.DataFrame:
-      return df.dropna().reset_index(drop=True)
-
-  @timed
-  def train_model(df: pd.DataFrame):
-      # … heavy ML training …
-      return "model-obj"
-  ```
-
+    if (!isEmail(req.body.email)) { … }
+    …
+    if (!isEmail(profile.email)) { … }
+    ```
   </details>
 
-**Typische Ausnahmen für DRY:**  
-- Lesbarkeit & Flexibilität: Kleine Duplikate vermeiden unnötige (Datei-)Sprünge im Code und ermöglichen funktionsspezifische Anpassungen. Es ist also ok, ähnliche Helfer-Funktionen in verschiedenen Skripten zu duplizieren.
-- „Rule of Three“: Erst ab der dritten Wiederholung abstrahieren. Kein over-engineering!
-- Einmal-Skripte/Migrationen: Kurze Lebensdauer rechtfertigt Copy-&-Paste.
-- Konfiguration/Konstanten: Getrennte Kopien für unabhängige Services.
-- Prototyping: Erst refactoren, wenn das Experiment bleibt.
+  - <details>
+    <summary><u>Decorator (Python)</u></summary>
+
+    ```python
+    # === UGLY: =====================================
+
+    def clean_data(df: pd.DataFrame) -> pd.DataFrame:
+        start = time.perf_counter()               # repeated !!!
+        df = df.dropna().reset_index(drop=True)   # placeholder workload
+        print(f"[timing] clean_data took {time.perf_counter() - start:.3f}s")  # repeated
+        return df
+
+    def train_model(df: pd.DataFrame):
+        start = time.perf_counter()               # repeated !!!
+        # … heavy ML training happens here …
+        print(f"[timing] train_model took {time.perf_counter() - start:.3f}s")  # repeated
+        return "model-obj"
+
+
+    # === BETTER: ===================================
+
+    from functools import wraps
+
+    def timed(fn):
+        """Generic wrapper: one place, one truth."""
+        @wraps(fn)
+        def wrapper(*args, **kwargs):
+            start = time.perf_counter()
+            result = fn(*args, **kwargs)
+            print(f"[timing] {fn.__name__} took {time.perf_counter() - start:.3f}s")
+            return result
+        return wrapper
+
+    @timed
+    def clean_data(df: pd.DataFrame) -> pd.DataFrame:
+        return df.dropna().reset_index(drop=True)
+
+    @timed
+    def train_model(df: pd.DataFrame):
+        # … heavy ML training …
+        return "model-obj"
+    ```
+
+    </details>
+
+- **Typische Ausnahmen für DRY:**  
+  - Lesbarkeit & Flexibilität: Kleine Duplikate vermeiden unnötige (Datei-)Sprünge im Code und ermöglichen funktionsspezifische Anpassungen. Es ist also ok, ähnliche Helfer-Funktionen in verschiedenen Skripten zu duplizieren.
+  - „Rule of Three“: Erst ab der dritten Wiederholung abstrahieren. Kein over-engineering!
+  - Einmal-Skripte/Migrationen: Kurze Lebensdauer rechtfertigt Copy-&-Paste.
+  - Konfiguration/Konstanten: Getrennte Kopien für unabhängige Services.
+  - Prototyping: Erst refactoren, wenn das Experiment bleibt.
 
 
 
