@@ -39,9 +39,8 @@ funktioniert.
 
 ---
 
-### Drei verbreitete Arbeitsstile:
-
-| Stil | Geeignet, wenn … | Risiko | Erfolgsfaktoren |
+**Drei verbreitete Arbeitsstile:**  
+| Arbeitsstil | Geeignet, wenn … | Risiko | Erfolgsfaktoren |
 |------|------------------|---------|-----------------|
 | **1. Voraus planen & selten refaktorieren** | • Stack und Domäne sind vertraut<br>• Anforderungen sind stabil | Pläne überleben selten den ersten Kontakt mit der Realität! | • Domain-Knowledge<br>• Architektur-Skizzen |
 | **2. Schnell prototypen & regelmäßig refaktorieren** | • Neue Technologien<br>• Unscharfe Anforderungen | Refactoring-Aufwand wird unterschätzt! | • Enge Zusammenarbeit mit LLM: *"Here are 100 lines of ugly code. Make it beautiful!"* <br> • Kleine Commits<br>• Automatisierte Tests<br> |
@@ -71,9 +70,7 @@ funktioniert.
 
 # Code-Stil
 
-### Was ist überhaupt *"Schöner"* Code ..?!
-
-
+**Was ist überhaupt *"Schöner"* Code ..?!**  
 > *Stell dir vor, du hast schlecht geschlafen und überhaupt keine Lust
 zu arbeiten. Nun musst du einen Bug in deinem Code beheben, den du **vor 6 Monaten** das letzte mal gesehen hast. Wenn du <u>länger
 als 1 Minute</u> brauchst, um **deine eigene Funktion** zu verstehen, ist der Code
@@ -83,138 +80,137 @@ als 1 Minute</u> brauchst, um **deine eigene Funktion** zu verstehen, ist der Co
 
 
 
-#### Beispiele:
+**Beispiele:**
   
-<details>
+- <details>
   <summary><u>Method-chaining innerhalb einer Zeile</u></summary>
-  
-```python
-# UGLY:
-DF = pd.read_csv("data.csv").dropna().drop_duplicates().sort_values(by="column").head(10)
+    
+  ```python
+  # UGLY:
+  DF = pd.read_csv("data.csv").dropna().drop_duplicates().sort_values(by="column").head(10)
 
-# BETTER - Operations are clear and commentable:
-DF = (
-    pd.read_csv("data.csv")
-    .dropna()          # Comment 1
-    .drop_duplicates() # Comment 2
-    .sort_values(by="column")
-    .head(10)
-)
-```
+  # BETTER - Operations are clear and commentable:
+  DF = (
+      pd.read_csv("data.csv")
+      .dropna()          # Comment 1
+      .drop_duplicates() # Comment 2
+      .sort_values(by="column")
+      .head(10)
+  )
+  ```
 
-</details>
+  </details>
 
 
-<details>
+- <details>
   <summary><u>Verschachtelung</u></summary>
 
-```python
-# UGLY:
-def transform(nums: list[int]) -> list[int]:
-    result = []
-    for n in nums:                 # Schleife 1
-        if n % 2 == 0:             # if-Ebene 1
-            if n > 0:              # if-Ebene 2
-                result.append(n)
-            else:
-                result.append(-n)
-        else:
-            if n < 0:              # if-Ebene 2
-                result.append(abs(n))
-            else:
-                result.append(0)
-    return result
-    
-    
-# BETTER - Separate Logic from Looping:
+  ```python
+  # UGLY:
+  def transform(nums: list[int]) -> list[int]:
+      result = []
+      for n in nums:                 # Schleife 1
+          if n % 2 == 0:             # if-Ebene 1
+              if n > 0:              # if-Ebene 2
+                  result.append(n)
+              else:
+                  result.append(-n)
+          else:
+              if n < 0:              # if-Ebene 2
+                  result.append(abs(n))
+              else:
+                  result.append(0)
+      return result
+      
+      
+  # BETTER - Separate Logic from Looping:
 
-def transform(nums: list[int]) -> list[int]:
-    """Entry-Point: genau 1 Schleife."""
-    return [_map_value(n) for n in nums]
+  def transform(nums: list[int]) -> list[int]:
+      """Entry-Point: genau 1 Schleife."""
+      return [_map_value(n) for n in nums]
 
-def _map_value(n: int) -> int:
-    """Genau 1 If/Else – entscheidet „gerade & positiv“ vs. Rest."""
-    if n % 2 == 0 and n > 0:
-        return n
-    return abs(n)
-```
+  def _map_value(n: int) -> int:
+      """Genau 1 If/Else – entscheidet „gerade & positiv“ vs. Rest."""
+      if n % 2 == 0 and n > 0:
+          return n
+      return abs(n)
+  ```
 
-</details>
+  </details>
 
 <br>
 
-### DRY -- Don't repeat yourself
+**DRY -- Don't repeat yourself**  
 Code-Wiederholungen sind problematisch, weil ein Bug für jede Wiederholung
 korrigiert werden müsste. 
 DRY ist jedoch kein Dogma.
 
-#### Beispiele: 
 
-<details>
-  <summary><u>Small Helper Functions (JS)</u></summary>
+**Beispiele:**
 
-```javascript
-// UGLY:
-// two endpoints, same email regex duplicated
-if (!/^[\w.-]+@\w+\.\w{2,}$/.test(req.body.email)) { … }
-…
-if (!/^[\w.-]+@\w+\.\w{2,}$/.test(profile.email)) { … }
+- <details>
+    <summary><u>Small Helper Functions (JS)</u></summary>
 
-// Better:
-const isEmail = e => /^[\w.-]+@\w+\.\w{2,}$/.test(e);
+  ```javascript
+  // UGLY:
+  // two endpoints, same email regex duplicated
+  if (!/^[\w.-]+@\w+\.\w{2,}$/.test(req.body.email)) { … }
+  …
+  if (!/^[\w.-]+@\w+\.\w{2,}$/.test(profile.email)) { … }
 
-if (!isEmail(req.body.email)) { … }
-…
-if (!isEmail(profile.email)) { … }
-```
+  // Better:
+  const isEmail = e => /^[\w.-]+@\w+\.\w{2,}$/.test(e);
 
+  if (!isEmail(req.body.email)) { … }
+  …
+  if (!isEmail(profile.email)) { … }
+  ```
 </details>
 
-
-<details>
+- <details>
   <summary><u>Decorator (Python)</u></summary>
 
-```python
-# === UGLY: =====================================
+  ```python
+  # === UGLY: =====================================
 
-def clean_data(df: pd.DataFrame) -> pd.DataFrame:
-    start = time.perf_counter()               # repeated !!!
-    df = df.dropna().reset_index(drop=True)   # placeholder workload
-    print(f"[timing] clean_data took {time.perf_counter() - start:.3f}s")  # repeated
-    return df
+  def clean_data(df: pd.DataFrame) -> pd.DataFrame:
+      start = time.perf_counter()               # repeated !!!
+      df = df.dropna().reset_index(drop=True)   # placeholder workload
+      print(f"[timing] clean_data took {time.perf_counter() - start:.3f}s")  # repeated
+      return df
 
-def train_model(df: pd.DataFrame):
-    start = time.perf_counter()               # repeated !!!
-    # … heavy ML training happens here …
-    print(f"[timing] train_model took {time.perf_counter() - start:.3f}s")  # repeated
-    return "model-obj"
+  def train_model(df: pd.DataFrame):
+      start = time.perf_counter()               # repeated !!!
+      # … heavy ML training happens here …
+      print(f"[timing] train_model took {time.perf_counter() - start:.3f}s")  # repeated
+      return "model-obj"
 
 
-# === BETTER: ===================================
+  # === BETTER: ===================================
 
-from functools import wraps
+  from functools import wraps
 
-def timed(fn):
-    """Generic wrapper: one place, one truth."""
-    @wraps(fn)
-    def wrapper(*args, **kwargs):
-        start = time.perf_counter()
-        result = fn(*args, **kwargs)
-        print(f"[timing] {fn.__name__} took {time.perf_counter() - start:.3f}s")
-        return result
-    return wrapper
+  def timed(fn):
+      """Generic wrapper: one place, one truth."""
+      @wraps(fn)
+      def wrapper(*args, **kwargs):
+          start = time.perf_counter()
+          result = fn(*args, **kwargs)
+          print(f"[timing] {fn.__name__} took {time.perf_counter() - start:.3f}s")
+          return result
+      return wrapper
 
-@timed
-def clean_data(df: pd.DataFrame) -> pd.DataFrame:
-    return df.dropna().reset_index(drop=True)
+  @timed
+  def clean_data(df: pd.DataFrame) -> pd.DataFrame:
+      return df.dropna().reset_index(drop=True)
 
-@timed
-def train_model(df: pd.DataFrame):
-    # … heavy ML training …
-    return "model-obj"
-```
+  @timed
+  def train_model(df: pd.DataFrame):
+      # … heavy ML training …
+      return "model-obj"
+  ```
 
-</details>
+  </details>
 
 #### Typische Ausnahmen für DRY:
 - Lesbarkeit & Flexibilität: Kleine Duplikate vermeiden unnötige (Datei-)Sprünge im Code und ermöglichen funktionsspezifische Anpassungen. Es ist also ok, ähnliche Helfer-Funktionen in verschiedenen Skripten zu duplizieren.
@@ -261,43 +257,41 @@ def train_model(df: pd.DataFrame):
 
 <br>
 
-#### Beispiele:
+**Beispiele:**
 
 
-<details>
+- <details>
   <summary><u>Nutzlose Kommentare (Rust)</u></summary>
 
-Es stellt sich für einen Entwickler ohne Kenntnis der Codebase die Frage: Was macht die Funktion? Warum ruft der Teil den ich umschreiben soll sie auf? Was ist ein JSON Parse Tree? Sind die Nodes in der ersten Zeile nodes meines Parsetrees? 
+    Es stellt sich für einen Entwickler ohne Kenntnis der Codebase die Frage: Was macht die Funktion? Warum ruft der Teil den ich umschreiben soll sie auf? Was ist ein JSON Parse Tree? Sind die Nodes in der ersten Zeile nodes meines Parsetrees? 
+
+  ```rust
+  // === UGLY: ====================================
+  #[tauri::command]
+  fn get_json_parse_tree(id: usize, store: State<ParseInfoStore>) -> Result<serde_json::Value, String> {
+      let nodes = store.nodes.lock().unwrap();
+      let parse_info = nodes.get(&id).ok_or("Invalid parse info id")?;
+      
+      Python::with_gil(|py| {
+          // Get the `get_json` attribute from the Python object.
+          let get_json_method = parse_info.getattr(py, "get_json").map_err(|e| e.to_string())?;
+          // Call the method with no arguments.
+          let json_py = get_json_method.call0(py).map_err(|e| e.to_string())?;
+          // Extract the returned string.
+          let json_str: String = json_py.extract(py).map_err(|e| e.to_string())?;
+          // Parse the JSON string into a serde_json::Value.
+          serde_json::from_str(&json_str).map_err(|e| e.to_string())
+      })
+  }
 
 
-```rust
-// === UGLY: ====================================
-#[tauri::command]
-fn get_json_parse_tree(id: usize, store: State<ParseInfoStore>) -> Result<serde_json::Value, String> {
-    let nodes = store.nodes.lock().unwrap();
-    let parse_info = nodes.get(&id).ok_or("Invalid parse info id")?;
-    
-    Python::with_gil(|py| {
-        // Get the `get_json` attribute from the Python object.
-        let get_json_method = parse_info.getattr(py, "get_json").map_err(|e| e.to_string())?;
-        // Call the method with no arguments.
-        let json_py = get_json_method.call0(py).map_err(|e| e.to_string())?;
-        // Extract the returned string.
-        let json_str: String = json_py.extract(py).map_err(|e| e.to_string())?;
-        // Parse the JSON string into a serde_json::Value.
-        serde_json::from_str(&json_str).map_err(|e| e.to_string())
-    })
-}
+  // === Better: ====================================
 
-
-// === Better: ====================================
-
-/// Gets a JSON representation of the current (meaning partial) ParseTree from a ParseInformation instance
-#[tauri::command]
-fn get_json_parse_tree(id: usize, store: State<ParseInfoStore>) -> Result<serde_json::Value, String> {
-```
-
-</details>
+  /// Gets a JSON representation of the current (meaning partial) ParseTree from a ParseInformation instance
+  #[tauri::command]
+  fn get_json_parse_tree(id: usize, store: State<ParseInfoStore>) -> Result<serde_json::Value, String> {
+  ```
+  </details>
 
 
 <br>
@@ -316,11 +310,11 @@ fn get_json_parse_tree(id: usize, store: State<ParseInfoStore>) -> Result<serde_
 
 <br>
 
-# Organisation von (Python)-Projekten
+# Organisation von Projekten
 
 
 
-> ***Software-Projekt** = ein strukturiertes Set von Dateien und Verzeichnissen, das den Quellcode, die Abhängigkeiten, die Konfiguration und die Dokumentation für eine Softwareanwendung enthält. <br>
+> ***Projekt** = ein strukturiertes Set von Dateien und Verzeichnissen, das den Quellcode, die Abhängigkeiten, die Konfiguration und die Dokumentation für eine Softwareanwendung enthält. <br>
 
 <br>
 
@@ -335,22 +329,24 @@ fn get_json_parse_tree(id: usize, store: State<ParseInfoStore>) -> Result<serde_
 
 ---
 
-<br>
-
-
-### PEP & PyPA-Standards
-
->***PEP** = Python Enhancement Proposal: Standards, die von der
-Python Community beschlossen wurden. <br>
->***PyPA** = Python Packaging Authority: Gruppe, die sich um
-Packaging-Standards kümmert.
-
-#### Wozu Projekt-Standards?
+**Wozu?**  
 - Professionalität: *Einhalten der 'best practices' gehört zum guten Ton*.
 - Korrekte Anwendung des Python-Ökosystems (pip, PyPI, etc.).
 - Unterstützung essentieller Entwickler-Standards  (packaging, CI/CD).
 - Unterstützung beliebter Tools (`uv`).
 - Zusammenarbeit innerhalb & außerhalb des Teams: *Code wird nutzbar für alle Entwickler weltweit*.
+
+
+<br>
+
+## Python-Projektstandards
+
+**PEP & PyPA-Standards:**  
+>***PEP** = Python Enhancement Proposal: Standards, die von der
+Python Community beschlossen wurden. <br>
+>***PyPA** = Python Packaging Authority: Gruppe, die sich um
+Packaging-Standards kümmert.
+
 
 
 <!-- Zentrale Links -->
@@ -488,8 +484,7 @@ pip install .     # Normale Installation: Dateien werden in .venv/lib/site-packa
 
 ### [PEP 751]: Lock-Dateien
 
-Lock-Dateien sind Momentaufnahmen aller installierten Pakete mit *exakten Versionen und Quellen*. 
-
+Lock-Dateien sind Momentaufnahmen aller installierten Pakete mit *exakten Versionen und Quellen*.  
 - **Vorteile:**
   - Schnellere Installation da keine erneute Versionsauflösung nötig.
   - Deterministische Installation (z. B. in CI/CD).
@@ -503,8 +498,7 @@ Lock-Dateien sind Momentaufnahmen aller installierten Pakete mit *exakten Versio
   - Anfällig für Fehler in Abhängigkeitsketten (Einfach lösbar durch Versionsfixierung in `pyproject.toml`)
   - Evtl. neuer Lock nötig beim Wechsel der Platform.
 
-#### Formate
-
+**Formate:**  
 [PEP 751] definiert das Standardformat `pylock.toml`. 
 Da das Format noch jung ist, existieren verschiedene (ältere) Lock-Formate:
 
@@ -522,12 +516,12 @@ Da das Format noch jung ist, existieren verschiedene (ältere) Lock-Formate:
 
 
 
-#### Wann aktualisieren / erzeugen?
+**Wann aktualisieren / erzeugen?**  
 - Bei Änderungen an Abhängigkeiten (hinzufügen, entfernen, upgraden)  
 - Beim Setup neuer Umgebungen (CI, neuer Entwickler)  
 - Bei Einführung oder Erweiterung auf neue Platformen (Windows, MacOS, Linux)
 
-#### Bei Konflikten 💥
+**Bei Konflikten 💥**  
 - Lock-Dateien dürfen temporär ignoriert werden: Installation mit `pip install -e .` benötigt nur `pyproject.toml` und löst die Abhängigkeits-Versionen jedes mal von neuem. 
 - Problematische Abhängigkeit identifizieren und version in `pyproject.toml` fixieren.
 
@@ -555,7 +549,7 @@ myproject/                          myproject/
 └── pyproject.toml                  └── pyproject.toml
 ```
 
-- **Vorteile des `src/`-Verzeichnis:**
+- **Vorteile des `src/`-Verzeichnis:**  
   - Verhindert versehentliche Importe aus dem Arbeitsverzeichnis via `PYTHONPATH`  
     → Tests und Laufzeit sind gezwungen, die installierte Version zu verwenden, nicht das Quellenverzeichnis. Das deckt Import-Probleme auf, die beim flachem Layout verborgen blieben. 
   - Saubere Builds / Wheels: nur das Paket unter `src/` kommt in die Distribution, andere Dateien (Skripte, Tests) bleiben außen (gut für Docker). 
@@ -564,7 +558,7 @@ myproject/                          myproject/
     → Tools müssen nur wissen, dass der importierbare Code unter `src/` liegt, und nicht, wie viele Ebenen darunter.
 
 
-- **Warum zusätzlich `src/mein_projekt/` als Paketordner?**
+- **Warum zusätzlich `src/mein_projekt/` als Paketordner?**  
   - *Das ist 100% Absicht*: `./mein_projekt/src/mein_projekt`
   - Der zusätzliche Paketordner verhindert, dass Tools `src/` selbst als Paket aufnehmen.
   - Saubere Trennung von Repository und Python-Namespace:
@@ -574,7 +568,7 @@ myproject/                          myproject/
     - *ABER:* Viele tools erwarten, dass *genau ein Paket* pro `src` existiert, weil sie nicht mehrere Distributionsnamen pro build unterstützen. (*Multi-package* geht, benötigt aber mehr Konfiguration!)
 
 
-- **Nachteile:**
+- **Nachteile:**  
   - Geringer Mehraufwand beim Setup (Installationsschritt, Konfiguration von `package_dir = {"": "src"}` etc.).
   - Nicht direktes Ausführen aus dem Quellverzeichnis (du kannst z. B. kein `python mein_projekt/main.py` in der Root machen).
   - Für Anfänger gewöhnungsbedürftig, da die doppelte Ordnerstruktur zuerst unnötig wirkt.
@@ -597,7 +591,7 @@ Platform-unabhängig (shell, powershel), robust und beliebt in der
 Community sind und tatsächlich den Workflow zu vereinfachen und nicht
 komplizierter machen.
 
-### CLI
+## CLI Tools
 
 [`direnv`]: https://github.com/direnv/direnv
 [`just`]: https://github.com/casey/just
@@ -608,10 +602,14 @@ komplizierter machen.
 | [`direnv`] | Automatisches Laden / Entladen von Umgebungsvariablen pro Verzeichnis via `.envrc` | Projekt-spezifische Umgebungen sauber halten, .env unauffällig integrieren |
 | [`just`] | Kommando­runner (Make-ähnlich), definiert wiederkehrende Tasks in `justfile`  | Einheitliche, dokumentierte Befehle (z. B. `just test`, `just lint`) für Entwickler & CI |
 
+<br>
+
+---
 <!--- ------------------------------------------------------------ --->
 <br>
 
-### [`uv`] — Eine Revolution für Python Paket-Management..?
+
+**[`uv`] — Eine Revolution für Python Paket-Management..?**
 
 Bei jeder Installation einer Abhängigkeitsliste (egal ob
 `requirements.txt` oder `pyproject.toml`) muss zunächst die korrekte
@@ -661,12 +659,14 @@ vollständig ersetzt.
   - Umstellung (geht schnell, bekannte `pip` syntax)
 
 
+<br>
 
-
+---
 <!--- ------------------------------------------------------------ --->
 <br>
 
-### [`direnv`] — Automatische Umgebungsvariablen pro Verzeichnis
+
+**[`direnv`] — Automatische Umgebungsvariablen pro Verzeichnis**
 
 `direnv` ist eine plattformübergreifende CLI-Erweiterung (shell, Powershell), das beim Wechsel in ein Verzeichnis automatisch Umgebungsvariablen lädt und beim Verlassen wieder entfernt. Es ist ideal, um projekt-spezifische Umgebungen zu verwalten (z. B. API-Keys, Datenbank-URLs, Pfade etc.), funktioniert nahtlos mit `.env`-Dateien, und lässt sich mit einem `.envrc`- script erweitern.
 
@@ -703,11 +703,16 @@ vollständig ersetzt.
   - Wird eine `.envrc`-Datei in einem übergeordneten Verzeichnis geändert, kann das unter Umständen automatisch in untergeordneten Pfaden übernommen werden (ohne neues `allow`).
 
 
+<br>
+
+---
 <!--- ------------------------------------------------------------ --->
 <br>
 
 
-### [`just`] — Wiederkehrende Tasks dokumentiert und einheitlich ausführen
+
+
+**[`just`] — Wiederkehrende Tasks dokumentiert und einheitlich ausführen**
 
 `just` ist ein plattformübergreifender Kommando-Runner (in *Rust*
 geschrieben) für Routine-Aufgaben wie Builds, Tests, oder
