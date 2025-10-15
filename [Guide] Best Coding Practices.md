@@ -349,6 +349,7 @@ Packaging-Standards kümmert.
 
 
 <!-- Zentrale Links -->
+[PEP 8]: https://peps.python.org/pep-0008/
 [PEP 405]: https://peps.python.org/pep-0405/  
 [PEP 621]: https://peps.python.org/pep-0621/  
 [PEP 660]: https://peps.python.org/pep-0660/  
@@ -367,6 +368,35 @@ Packaging-Standards kümmert.
 | [PyPA: src-Layout] | `./src/mein_modul` | Ordnerstruktur mit bester Kompatibilität zu `pyproject.toml`, `pytest` und templates | flaches Layout |
 
 
+<!--- ------------------------------------------------------------ --->
+<br><br>
+
+**[PEP 405]: Virtuelle Umgebungen (`venv`)**
+
+A virtual environment (venv) is a directory on your computer containing
+a python executable and python libraries. It is created using a *global*
+python installation (on your operating system) of one specific version.
+Each project should have its own venv to avoid dependency conflicts.
+Installing packages outside a venv is bad practice, as it pollutes the
+global python environment.
+
+```bash
+# Create a .venv directory containing the venv
+python -m venv .venv  
+# Activate the virtual environment:
+source .venv/bin/activate  # on macOS/Linux
+.venv\Scripts\activate     # on Windows CMD (Powershell)
+# Double check which python is used:
+which python               # should point to .venv/bin/python
+```
+
+```bash
+# Create a .venv using uv
+uv venv --seed  # --seed includes pip, setuptools, wheel
+# Activate as usual:
+source .venv/bin/activate  # on macOS/Linux
+```
+
 
 
 <br><br>
@@ -380,7 +410,8 @@ Moderne Python-Projekte bevorzugen `pyproject.toml` als zentrale
 Konfigurationsdatei. Sie unterstützt enorm viele Features, benötigt aber
 verglichen zu einer `setup.py` oder `requirements.txt`  kaum Mehraufwand.
 
-- Sie macht jedes Python-Projekt zu einem installierbaren Paket (löst `setup.py` ab).
+- Sie macht jedes Python-Projekt zu einem installierbaren Paket (löst `setup.py` ab).  
+ → Dadurch lässt sich eine GitHub-URL als Abhängigkeit in einer anderen pyproject.toml oder requirements.txt nutzen, anstelle der üblichen über PyPI-Paketnamen.
 - Auflistung der Abhängigkeiten (löst `requirements.txt` ab).
   - Unterstützt Git-Repositories mit branch, commit oder tag ([PEP 508]), sofern diese installierbar sind.
 - Auflistung optionaler Abhängigkeits-Gruppen (z. B. dev, test, docs).
@@ -591,6 +622,26 @@ Platform-unabhängig (shell, powershel), robust und beliebt in der
 Community sind und tatsächlich den Workflow zu vereinfachen und nicht
 komplizierter machen.
 
+<br>
+
+## Code-Formatierung und Linting-Werkzeuge
+
+Wir automatisieren die Einhaltung von Style Guides und die Suche nach grundlegenden Fehlern (Linting) mit Werkzeugen.
+
+- **black:** Automatischer Code-Formatter, [PEP 8]-kompatibel.  
+  ([vscode addon](https://github.com/microsoft/vscode-black-formatter))
+
+<!---  
+- **.editorconfig:** Zur automatischen Formatierung in Editoren wie VS Code. Eine `.editorconfig`-Datei im Projektwurzelverzeichnis stellt sicher, dass z.B. Einrückungen und Zeilenenden projektweit konsistent sind. Die meisten modernen Editoren unterstützen dies nativ oder per Plugin. [Weitere Infos und Beispiele](https://github.com/editorconfig/editorconfig/wiki/Projects-Using-EditorConfig).
+- **Pycodestyle (für Python):** Prüft die [PEP 8]-Konformität. Installation: `pip install pycodestyle`. Nutzung z.B. via `pycodestyle dein-script.py`.
+--->
+
+- **Pre-Commit Hooks:** Führt automatische Checks (z.B. mit Pycodestyle) vor jedem Commit aus. Installation: `pip install pre-commit`. Konfiguration erfolgt in `.pre-commit-config.yaml`. Einmalige Installation im Repo: `pre-commit install`.
+
+
+<!--- ------------------------------------------------------------ --->
+<br>
+
 ## CLI Tools
 
 [`direnv`]: https://github.com/direnv/direnv
@@ -684,13 +735,13 @@ vollständig ersetzt.
   ```
   </details>
   
-- **Vorteile:**  
+* **Vorteile:**  
   - Einfache Installation
   - Komfortabler Wechsel zwischen venvs, Umgebungen, Konfigurationen, etc.
   -  [`direnv`] unterstützt `.env`-Dateien via Funktionen wie `dotenv` oder `dotenv_if_exists`, sodass sensible Variablen getrennt gehalten werden und `.envrc` lediglich referenziert statt sie direkt zu enthalten. 
   - `.envrc` ist ein Shell-Skript und kann beliebige Logik enthalten.  
   - Sicherheit: Eine neue oder geänderte `.envrc` wird **nicht automatisch ausgeführt**. Erst nach deiner Freigabe via `direnv allow`
-- **Wichtige Sicherheitsfallen 🔒**  
+* **Wichtige Sicherheitsfallen 🔒**  
   - Blindes erlauben (`direnv allow`) einer `.envrc` ermöglicht prinzipiell alles (Shell-Besitz, Dateimanipulation etc.). Es ist also **kritisch**, vor dem Freigeben jede `.envrc` zu prüfen, besonders bei gemeinschaftlich genutzten Repos. 
   - Wird eine `.envrc`-Datei in einem übergeordneten Verzeichnis geändert, kann das unter Umständen automatisch in untergeordneten Pfaden übernommen werden (ohne neues `allow`).
 
