@@ -2,8 +2,13 @@
 [[Home]]
 
 # Guides
-- [[Best Coding Practices]]
-- [[Data Infrastructure]]
+[[Best Coding Practices]]  
+- [[Planung vs. Prototyping | Best Coding Practices#Planung-vs.-Prototyping]]
+- [[Pythonprojekt Standards | Best Coding Practices#Pythonprojekt-Standards]]
+- [[Dokumentation | Best Coding Practices#Dokumentation]]
+- [[Empfohlene Tools | Best Coding Practices#Empfohlene-Tools]]
+
+[[Data Infrastructure]]
 
 # SOPs
 - [[SOP Onboarding]]
@@ -15,5 +20,3 @@
 # References
 - [[Organisational Chart]]
 
----
-© 2025 Dein Team / Universität

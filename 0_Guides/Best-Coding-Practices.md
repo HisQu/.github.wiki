@@ -18,6 +18,24 @@
 <!--- ------------------------------------------------------------- -->
 <!--- ------------------------------------------------------------- -->
 
+## Inhalt
+
+<!-- toc -->
+1. [Planung vs. Prototyping](#planung-vs-prototyping)
+2. [Code-Stil](#code-stil)
+3. [Dokumentation](#dokumentation)
+4. [Softwareprojekt Standards](#softwareprojekt-standards)
+   1. [Pythonprojekt Standards](#pythonprojekt-standards)
+5. [Empfohlene Tools](#empfohlene-tools)
+   1. [Code-Formatierung und Linting-Werkzeuge](#code-formatierung-und-linting-werkzeuge)
+   2. [CLI Tools](#cli-tools)
+6. [`git` Repositories](#git-repositories)
+
+<!-- tocstop -->
+<!-- /toc -->
+
+
+
 <br>
 
 # Planung vs. Prototyping
