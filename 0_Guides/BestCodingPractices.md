@@ -20,6 +20,8 @@
 
 <br>
 
+# Best Coding Practices
+
 # Planung vs. Prototyping
 Manchmal tendiert man dazu schnell zu programmieren und währenddessen zu
 überlegen. Ein Problem entsteht jedoch wenn man etwas am Anfang hätte
