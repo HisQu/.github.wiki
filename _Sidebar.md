@@ -33,6 +33,6 @@ Syntax: [[Link Text | Target Page#Section]]
 - [[TEMPLATE Wiki Page]]
 
 # 3. References
-- [[Organisational Chart]]
+- [[Contacts | REF Contacts]]
 
 
