@@ -800,12 +800,6 @@ python-recipe:
 
 
 - **Vorteile:**
-  <!-- - Extrem einfache Installation  (1 Sekunde)
-  - Kopplung verschiedener Ökosysteme in ein Kommando (`npm`, `pip`, `uv`, etc.)
-  - Automatisches Infrastruktur für *Recipes*:
-    - Auflisting aller Rezepte mit Dokumentation: `just --list`
-    - Fehlerdiagnose & hilfreiche Fehlermeldungen
-  - Standardisierte Abläufe für alle Entwickler und CI/CD -->
   - **Einheitliche Workflows:** Alle führen dieselben Befehle aus  reproduzierbar, dokumentiert und versioniert.  
   - **Team-„Gedächtnis“:** Bewährte Workflows bleiben erhalten, auch wenn Teammitglieder wechseln.  
   - **Lernerleichterung:** Neue Mitglieder verstehen Abläufe schneller, da `just --list` automatisch alle Aufgaben beschreibt.  
