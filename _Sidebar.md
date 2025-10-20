@@ -16,21 +16,19 @@ Syntax: [[Link Text | Target Page#Section]]
 
 
 # 0. Guides
-[[Best Coding Practices]]  <!--- Best-Coding-Practices.md --->
-<!-- 
-- [[Planung vs. Prototyping | Best Coding Practices#Planung vs. Prototyping]]
-- [[Pythonprojekt Standards | Best Coding Practices#Pythonprojekt Standards]]
-- [[Dokumentation | Best Coding Practices#Dokumentation]]
-- [[Empfohlene Tools | Best Coding Practices#Empfohlene Tools]]
--->
-[[Data Infrastructure]]
+<!--- Best-Coding-Practices.md --->
+[[GUIDE Best Coding Practices]]  
+
+- [[Pythonprojekt Standards | GUIDE Best Coding Practices#Pythonprojekt Standards]]  
+
+[[GUIDE Data Infrastructure]]
 
 # 1. SOPs
 - [[SOP Onboarding]]
 
 # 2. Templates
-- [[Template SOP]]
-- [[Template Wiki Page]]
+- [[TEMPLATE SOP]]
+- [[TEMPLATE Wiki Page]]
 
 # 3. References
 - [[Organisational Chart]]
