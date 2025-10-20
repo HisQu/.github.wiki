@@ -1,23 +1,34 @@
 
 
-# Struktur
+## Wiki-Struktur
+
+
+**\[Guide]**  
+- Erklärungen zum Lernen
+- Verlinken zu SOPs und Templates
+
+
+<br>
+
+
+**\[References]**
+  - Resourcen und weiterführende Links
+  - Externe Dokumentationen
+  - Interne Listen (z.B. Kontakte)
 
 
 
-## \[Template]
-  - sdf
-
-## \[Guide]
-  - Erklärungen zum Lernen
+<br>
 
 
-## \[SOP]
-> SOP = Standard Operating Procedures
+**\[SOPs]**  
+> *SOP = Standard Operating Procedures
+- Konkrete Handlungsanweisungen
 
-Konkrete Handlungsanweisungen
+
+<br>
 
 
-## \[Orga]
-  - sdf
+**\[Template]**
+- sdf
 
-[siehe Links](./03_Referenzen/Links.md#externe-Ressourcen).
