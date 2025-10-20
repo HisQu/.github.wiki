@@ -800,15 +800,23 @@ python-recipe:
 
 
 - **Vorteile:**
-  - Extrem einfache Installation  (1 Sekunde)
+  <!-- - Extrem einfache Installation  (1 Sekunde)
   - Kopplung verschiedener Ökosysteme in ein Kommando (`npm`, `pip`, `uv`, etc.)
   - Automatisches Infrastruktur für *Recipes*:
     - Auflisting aller Rezepte mit Dokumentation: `just --list`
     - Fehlerdiagnose & hilfreiche Fehlermeldungen
-  - Freie Auswahl des Interpreters für Rezept, z.B. `#!/usr/bin/env python3` zeigt auf das derzeit aktive Python (venv).
-  - Standardisierte Abläufe für alle Entwickler und CI/CD
+  - Standardisierte Abläufe für alle Entwickler und CI/CD -->
+  - **Einheitliche Workflows:** Alle führen dieselben Befehle aus  reproduzierbar, dokumentiert und versioniert.  
+  - **Team-„Gedächtnis“:** Bewährte Workflows bleiben erhalten, auch wenn Teammitglieder wechseln.  
+  - **Lernerleichterung:** Neue Mitglieder verstehen Abläufe schneller, da `just --list` automatisch alle Aufgaben beschreibt.  
+  - **Fehlervermeidung:** Flags oder Pfade werden nicht mehr vergessen; Rezepte laufen immer gleich.  
+  - **Cross-Tool Integration:** Kombiniert Python-, Node-, Docker- oder CI-Kommandos unter einer gemeinsamen Syntax.  
+    - Freie Auswahl des Interpreters für Rezept, z.B. `#!/usr/bin/env python3` zeigt auf das derzeit aktive Python (venv).
+  - **Trivial zu debuggen:** Rezepte sind einfache Shell-Kommandos.  
+  - **CI-kompatibel:** Einmal definiert, identisch nutzbar lokal wie in der Pipeline.
+
 - **Nachteile:**
-  - Keine Nennenswerten.
+  - Keine Nennenswerten: Wer `just` nicht benutzen will, muss es nicht tun, die Einzel-Befehle bleiben bestehen.
 
 
 
