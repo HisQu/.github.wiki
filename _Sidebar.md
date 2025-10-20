@@ -1,11 +1,14 @@
 
 <!--- 
 Syntax: [[Link Text | Target Page#Section]]
-- Link Text is optional
+- Link Text 
+  - Is optional
 - Target Page: 
+  - NOT optional
   - Name of the .md file to link to. 
   - Does not support spaces in file names, use "-" instead of " " (e.g. "Best-Coding-Practices.md").
 - Section: 
+  - Optional
   - Name of the section to link to. 
   - Must match exactly (case-sensitive) the header text in the target page.
 
@@ -17,19 +20,19 @@ Syntax: [[Link Text | Target Page#Section]]
 
 # 0. Guides
 <!--- Best-Coding-Practices.md --->
-[[GUIDE Best Coding Practices]]  
-
+[[Best Coding Practices | GUIDE Best Coding Practices]]  
 - [[Pythonprojekt Standards | GUIDE Best Coding Practices#Pythonprojekt Standards]]  
 
-[[GUIDE Data Infrastructure]]
+[[Data Infrastructure | GUIDE Data Infrastructure]]
 
 # 1. SOPs
 - [[SOP Onboarding]]
 
 # 2. Templates
-- [[TEMPLATE SOP]]
+- [[TEMPLATE SOPs]]
 - [[TEMPLATE Wiki Page]]
 
 # 3. References
 - [[Organisational Chart]]
+
 
