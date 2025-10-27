@@ -254,7 +254,7 @@ korrigiert werden müsste.
 
 
 **Grundsätzlich:**  
-1. **!!! Code muss *auch ohne Kommentare* selbsterklärend sein:** (Intuitive Benennung & einleuchtende Struktur).
+1. **!!! Code muss *auch ohne Kommentare* selbsterklärend sein:** Intuitive Benennung & einleuchtende Struktur.
 2. Nutze Kommentare, Docstrings, README.md, etc. ausschließlich um die **Spezifikation** und **komplexe Implementation** zu erklären.
 
 
