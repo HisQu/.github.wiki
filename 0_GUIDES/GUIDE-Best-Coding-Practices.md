@@ -24,6 +24,8 @@
 1. [Planung vs. Prototyping](#planung-vs-prototyping)
 2. [Code-Stil](#code-stil)
 3. [Dokumentation](#dokumentation)
+   1. [Wie dokumentiert man die Spezifikation?](#wie-dokumentiert-man-die-spezifikation)
+   2. [Wie dokumentiert man die Implementierung?](#wie-dokumentiert-man-die-implementierung)
 4. [Softwareprojekt Standards](#softwareprojekt-standards)
    1. [Pythonprojekt Standards](#pythonprojekt-standards)
 5. [Empfohlene Tools](#empfohlene-tools)
@@ -247,37 +249,18 @@ korrigiert werden müsste.
 # Dokumentation
 
 
-> ***Dokumentation** = _Was_ erledigt das Programm (*Spezifikation*) und _Wie_ (Implementation)?
+> ***Dokumentation** = Erklärung davon _Was_ (*Spezifizierung*) und _Wie_ (*Implementierung*)ein Programm etwas tut?
 
 
 
-
-> **Grundsätzlich:**  
-> 1. Code muss *auch ohne Kommentare* selbsterklärend sein (Intuitive Benennung & einleuchtende Struktur).
-> 2. Nutze Kommentare, Docstrings, README.md, etc. ausschließlich um die **Spezifikation** und **komplexe Implementation** zu erklären.
-
+**Grundsätzlich:**  
+1. **!!! Code muss *auch ohne Kommentare* selbsterklärend sein:** (Intuitive Benennung & einleuchtende Struktur).
+2. Nutze Kommentare, Docstrings, README.md, etc. ausschließlich um die **Spezifikation** und **komplexe Implementation** zu erklären.
 
 
 
-
-| Ebene | Ziel | Richtlinien & Beispiele  |
-|:------|:-----|:------------------------------------|
-| **1. Spezifikation** | Beschreibt **was** das Programm oder Modul tut | - README.md <br> - Datei-Docstring (`"""Module summary"""`) <br> - Beschreibe Ziel, Zweck, erwartete Inputs/Outputs, Nebenwirkungen, externe Abhängigkeiten |
-| **2. Sinnvolle Benennung** | Macht Code **selbsterklärend** (**wie**) | - Deskriptive, aber knappe Namen <br> - Keine Abkürzungen ohne klaren Grund <br> - z. B. `def load_json_from_path(path: Path) -> dict:` statt `def ldj(p):` |
-| **3. Docstrings** | Beschreibt **was** eine Funktion/Klasse tut (nicht wie) | - Docstring direkt unter `def` / `class` <br> - Format wie Sphinx- oder Google-Style <br> - Enthält Kurzbeschreibung, Parameter, Rückgabewert, Exceptions, ggf. Beispiel |
-| **4. Kommentare** | Strukturiert Code-Blöcke & erklärt das **Wie** / **Warum**, wenn nicht selbsterklärend | - Einzeilige Kommentare direkt über Codeblöcke <br> - z. B. `# Prevents double-counting cached entries` |
-| **5. Inline-Kommentare** | Für wirklich dichte, komplexe oder fehleranfällige Logik | - Einzeilig direkt über oder hinter der Codezeile <br> - z. B. `# Apply bias correction (Adam optimizer step)` |
-
-
-
-
-<br>
-
-**Beispiele:**
-
-
-- <details>
-  <summary><u>Nutzlose Kommentare (Rust)</u></summary>
+<details>
+  <summary><u>Negativbeispiel: Nutzlose Kommentare (Rust)</u></summary>
 
     Es stellt sich für einen Entwickler ohne Kenntnis der Codebase die Frage: Was macht die Funktion? Warum ruft der Teil den ich umschreiben soll sie auf? Was ist ein JSON Parse Tree? Sind die Nodes in der ersten Zeile nodes meines Parsetrees? 
 
@@ -308,6 +291,93 @@ korrigiert werden müsste.
   fn get_json_parse_tree(id: usize, store: State<ParseInfoStore>) -> Result<serde_json::Value, String> {
   ```
   </details>
+
+
+
+## Wie dokumentiert man die Spezifikation?
+
+- **README.md**
+  * Beschreibt **was** das Projekt tut und **warum**, nicht die interne Implementierung.
+  * Enthält: Zweck und Zielgruppe, Grober Architekturüberblick, I/O-Verträge, Nebenwirkungen, Externe Abhängigkeiten, Installation & Nutzung, CLI-Kommandos, Einschränkungen.
+
+- **Modul-Docstring**
+  - In der ersten Zeile der Moduldatei (`modul.py`).
+  - Kurzer Überblick zum **Modulzweck** und zu Schnittstellen. 
+  - Sichtbar via `print(modul.__doc__)`.
+  - Enthält: Ziel/Zweck, wichtige Inputs/Outputs, Nebenwirkungen, externe Services.
+  - <details>
+    <summary><u>Beispiel (Python)</u></summary>
+
+    ```python
+    """modul.py
+    Konvertiert Roh-JSON zu normalisierten CSVs.
+    Input: ./data/*.json
+    Output: ./out/*.csv
+    Side-Effects: schreibt in ./cache · Abhängigkeiten: Redis.
+    """
+    ```
+    
+    </details>
+
+- **Funktions-/Klassen-Docstrings**
+  - Beschreiben **was** eine Einheit tut, nicht den Algorithmus.
+  - Stil: Sphinx- oder Google-Style; Typannotationen ergänzen die Spezifikation.
+  - Inhalt: Kurzbeschreibung, Parameter, Rückgabewert, Exceptions; ggf. Beispiele.
+  - <details>
+    <summary><u>Beispiel (Sphinx)</u></summary>
+
+    ```python
+    from pathlib import Path
+    from json import JSONDecodeError
+
+    def load_json_from_path(path: Path) -> dict:
+        """Lädt JSON von Pfad und gibt Dict zurück.
+
+        :param path: Existierender JSON-Pfad
+        :return: Geparstes Objekt
+        :raises FileNotFoundError: Wenn Datei fehlt
+        :raises JSONDecodeError: Bei invalider Syntax
+        """
+    ```
+
+
+
+## Wie dokumentiert man die Implementierung?
+
+- **Sinnvolle Benennung**
+  - Macht Code **selbsterklärend**.
+  - Deskriptiv, aber knapp; keine kryptischen Abkürzungen ohne Grund.
+  - Namen spiegeln Domäne und Datentyp.
+  - Beispiel:
+    ```python
+    def load_json_from_path(path: Path) -> dict: ...
+    # statt
+    def ldj(p): ...
+    ```
+
+- **Kommentare (Block/obendrüber)**
+  - Erklären **Wie** und **Warum** bei nicht offensichtlicher Logik oder Struktur.
+  - Direkt über dem Block platzieren.
+  - Kurz und präzise: Kontext, Invarianten, Performance-Tradeoffs.
+  - Beispiel:
+    ```python
+    # Prevents double-counting cached entries
+    for key in seen_keys:
+        ...
+    ```
+
+- **Inline-Kommentare**
+  - Für dichte, fehleranfällige Einzeiler.
+  - Nur wenn der Zweck nicht sofort klar ist; knapp halten.
+  - Beispiel:
+    ```python
+    m *= beta1  # Apply bias correction (Adam step)
+    ```
+
+
+
+
+
 
 
 <br>
