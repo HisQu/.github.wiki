@@ -26,6 +26,8 @@ Syntax: [[Link Text | Target Page#Section]]
 
 ### [[Data Infrastructure | GUIDE Data Infrastructure]]
 
+### [[Git-Guide | GUIDE GitGuide]]
+
 # 1. SOPs
 - [[SOP Onboarding]]
 
