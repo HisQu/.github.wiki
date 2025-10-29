@@ -17,7 +17,13 @@ Der Guide behandelt folgende Themen:
 6. [Branching-Strategie](#6-branching-strategie)  
 7. [Contribution Guide (Contributing.md)](#7-contribution-guide)  
 8. [Eine ``.gitignore`` Datei benutzen](#8-gitignore-benutzen)  
-9. [Repositorium-Vorlagen](#9-template-repositories)  
+9. [Repositorium-Vorlagen](#9-template-repositories)
+10. [Github-Aktionen](#10-GitHub-Actions-erstellen-(Grundlagen))
+11. [Zweck des HisQu Projektboards](#11-Zweck-des-HisQu-Projektboards)
+12. [Das Projektboard nutzen](#12-Das-Projektboard-nutzen)
+13. [Labels im HisQu Projekt](#13-Labels-im-HisQu-Projekt)
+14. [Size im im HisQu Projekt](#14-Size-im-im-HisQu-Projekt)
+15. [Filtern & Suchen im Projektboard](#15-Filtern-&-Suchen-im-Projektboard)
 
 Wenn Sie bereits mit Git vertraut sind, empfiehlt es sich, direkt mit der [Branching-Strategie](#6-branching-strategie) zu beginnen.
 
@@ -42,13 +48,13 @@ Wenn Sie bereits mit Git vertraut sind, empfiehlt es sich, direkt mit der [Branc
 
 Öffnen Sie die [GitHub-Neues-Repositorium-Webseite](https://github.com/new), um ein neues Repositorium zu erstellen.
 ``Achtung:`` Damit die zu HisQu gehörigen Repositorien möglichst einheitlich und standartisiert sind, sollten beim dem Erstellen das [offizielle HisQu-Template-Repository](https://github.com/HisQu/template-repository) als Vorlage benutzt werden.
-![image](https://github.com/HisQu/.github/raw/main/media/newRepo.png)
-![image](https://github.com/HisQu/.github/raw/main/media/newRepo2.png)
-![image](https://github.com/HisQu/.github/raw/main/media/newRepo3.png)
+![image](newRepo.png)
+![image](newRepo2.png)
+![image](newRepo3.png)
 
 Schaue dir für eine Schritt-für-Schritt-Anleitung dazu diesen [Video-Videoausschnitt](https://youtu.be/cu0wDSdVGt0?t=364) an.
 
-### 1.2 Repository klonen
+### 1.2 Repositorium klonen
 
 > Damit auf ihrem lokalen Gerät an dem Repositorium weiterentwickelt werden kann, müssen Sie sich zu erst eine Kopie auf ihren Rechner speichern.
 
@@ -97,7 +103,7 @@ cd <projektverzeichnis>
 
 > Submodules ermöglichen es, ein anderes Git-Repositorium als Untermodul in ihr Projekt einzubinden. Dies ist besonders praktisch, um **gemeinsam Libraries** oder **konstante Datenquellen** zu nutzen.
 
-### Submodule hinzufügen
+### 2.1 Submodule hinzufügen
 
 ```bash
 git submodule add <repository-url>
@@ -108,7 +114,7 @@ git push
 
 > *Erstellt den Verweis und speichert die Submodulkonfiguration in `.gitmodules`.*
 
-### Repository mit Submodules klonen
+### 2.2 Repository mit Submodules klonen
 
 ```bash
 git clone <repository-url>
@@ -118,7 +124,7 @@ git submodule update --init --recursive
 
 > *Initialisiert und lädt alle Submodule (auch verschachtelte).*
 
-### Submodule aktualisieren
+### 2.3 Submodule aktualisieren
 
 ```bash
 git submodule update --remote --merge <submodule-name>
@@ -409,7 +415,7 @@ test: add unit tests for parser
 
 ---
 
-## **8. Using a .gitignore File**
+## **8. .gitignore benutzen**
 
 > Die Datei ``.gitignore`` legt fest, welche Dateien Git nicht versionieren soll. Sie verhindert, dass unnötige oder sensible Daten in das Repository gelangen – etwa kompilierte Dateien, temporäre Logs oder private Konfigurationsdaten. Gerade bei sensiblen Informationen wie API-Schlüsseln oder Zugangsdaten in einer .env-Datei ist Vorsicht geboten: Werden solche Dateien versehentlich hochgeladen, können sie über Commit-Hashes oder den Git-Verlauf rekonstruiert und missbräuchlich verwendet werden. Ebenso schützen Sie Ihr Repository davor, mit großen oder automatisch generierten Dateien (z. B. aus Build- oder Cache-Verzeichnissen) „zugemüllt“ zu werden, die keinen Mehrwert für die Versionskontrolle haben.
 
@@ -452,6 +458,180 @@ build/
 
 ---
 
+## 10. GitHub Actions erstellen (Grundlagen)
+
+1.  **Verzeichnis:** Workflows sind YAML-Dateien im Verzeichnis `.github/workflows/` deines Repositories.
+2.  **Struktur einer Workflow-Datei (`*.yml`):** Ein einfacher Workflow könnte so aussehen:
+
+    ```yaml
+    name: Beispiel Workflow
+    on: [push] # Auslöser, z.B. bei jedem Push
+    jobs:
+      build:
+        runs-on: ubuntu-latest
+        steps:
+          - name: Code auschecken
+            uses: actions/checkout@v4
+          - name: Hallo Welt ausgeben
+            run: echo "Hallo Welt!"
+    ```
+
+    * `name:` Der Name des Workflows.
+    * `on:` Das Ereignis (Trigger).
+    * `jobs:` Enthält einen oder mehrere Jobs.
+    * `jobs.<job_id>.runs-on:` Definiert den Runner (Betriebssystem).
+    * `jobs.<job_id>.steps:` Liste von Schritten.
+        * `uses:` Nutzt fertige Marketplace Actions.
+        * `run:` Führt Shell-Befehle aus.
+
+### 10.2 Initialer Sync im NEUEN Repository (Labels)
+
+Nachdem ein *neues* Repo aus dem Template erstellt wurde, müssen die Labels *einmalig manuell* synchronisiert werden:
+
+1.  Gehe zum **neu erstellten** Repository.
+2.  Gehe zum Tab "Actions".
+3.  Wähle den Workflow "Sync Labels from Template (Script)" (oder ähnlich benannt). Dieser Workflow wurde aus dem Template mitkopiert.
+4.  Klicke auf "Run workflow".
+5.  Gib bei `template_repo` den Namen des Template-Repositories ein: `HisQu/template-repository`.
+6.  Klicke auf "Run workflow".
+    * *Dieser Workflow nutzt das Standard `GITHUB_TOKEN` des neuen Repos und benötigt keine spezielle Konfiguration.*
+
+### 10.3 Sync zu BESTEHENDEN Repositories (Labels & Issue Templates)
+
+Um Labels und Issue Templates auf *bereits existierende* Repositories anzuwenden oder diese nachträglich zu aktualisieren:
+
+1.  **Workflow:** Nutze den Workflow `Sync Settings to Existing Repos`. **WICHTIG:** Dieser Workflow wird **im Template-Repository** (`HisQu/template-repository`) ausgeführt, nicht in den Ziel-Repos!
+2.  **Trigger:** Gehe zum Actions-Tab des **Template-Repositories** (`HisQu/template-repository`), wähle den Workflow "Sync Settings to Existing Repos" aus und klicke auf "Run workflow".
+3.  **Inputs:**
+    * `target_repos`: Gib eine **komma-separierte Liste** der Ziel-Repos an (Format: `HisQu/repo1,HisQu/repo2`).
+    * `template_repo`: Sollte standardmäßig `HisQu/template-repository` sein.
+    * `prune_labels`: `true`, um Labels in Ziel-Repos zu löschen, die nicht im Template sind. Standard: `false`.
+    * `force_update_issue_templates`: `true`, um existierende Issue Templates im Ziel-Repo zu überschreiben. Standard: `false`.
+4.  **Benötigt PAT:** Dieser Workflow braucht ein **Personal Access Token (PAT)** mit erweiterten Rechten, da er von *einem* Repo auf *viele andere* zugreift.
+
+### 10.4 Personal Access Token (PAT) für Sync erstellen
+
+Das `Sync Settings to Existing Repos`-Workflow benötigt ein Token mit Rechten für das Template-Repo und alle Ziel-Repos.
+
+**Empfehlung: Fine-grained PAT erstellen:**
+
+1.  **Ort:** Persönliche GitHub Settings > Developer settings > Personal access tokens > Fine-grained tokens.
+2.  **Details:** Klicke "Generate new token", gib Name (z.B. `HisQu Repo Sync Token`) & Ablaufdatum (z.B. 90 Tage) an.
+3.  **Resource owner:** Wähle die Organisation **`HisQu`** aus.
+4.  **Repository access:** Wähle "Only select repositories" -> Füge Template-Repo (`HisQu/template-repository`) + **alle relevanten Ziel-Repos** hinzu. (Muss bei neuen Ziel-Repos ggf. erweitert werden!)
+5.  **Permissions:** Repository permissions -> `Contents: Read & write`, `Issues: Read & write`.
+6.  **Generieren & Kopieren:** Token generieren und **sofort kopieren**.
+7.  **Genehmigung (WICHTIG):** Ein `HisQu` **Org Owner muss das Token genehmigen** (Org Settings > Personal access tokens > Pending requests).
+8.  **Als Secret speichern:** Genehmigtes Token als **Organization Secret** (z.B. `ORG_SYNC_PAT`) speichern (Org Settings > Security > Secrets and variables > Actions) und dem Template-Repo Zugriff darauf geben.
+
+**Sicherheitshinweis:** Erstelle Tokens immer mit den minimal nötigen Rechten. Das Token läuft ab (z.B. 90 Tage) und muss dann neu erstellt/aktualisiert werden.
+
+### 10.5 Wichtige Konzepte (Kurz)
+
+* **Secrets:** Sicheres Speichern von sensiblen Daten (wie PATs) über `secrets.SECRET_NAME` im Workflow.
+* **Permissions:** Der `permissions:` Block in Workflows definiert die Rechte des Standard `GITHUB_TOKEN`.
+* **Marketplace Actions:** Fertige Actions (`uses: org/repo@version`) für Standardaufgaben nutzen (z.B. `actions/checkout`, `actions/github-script`).
+
+---
+
+## 11. Zweck des HisQu Projektboards
+
+Das zentrale HisQu Projektboard (im `Projects`-Tab der `HisQu`-Organisation) dient dazu:
+
+* Einen **Gesamtüberblick** über alle relevanten Issues aus verschiedenen Repositories zu bieten.
+* Den **Fortschritt** von Aufgaben transparent zu machen (Status-Tracking).
+* Issues nach **Priorität**, **Zuständigkeit** (Assignee) und **Teilprojekt/Partner** zu ordnen.
+* Die Planung mittels **Kanban-Boards** und **Timeline** zu unterstützen.
+
+---
+
+## 12. Das Projektboard nutzen
+
+### 12.1 Hauptansichten
+
+Das Board hat mehrere Ansichten (Tabs), die wichtigsten für uns sind typischerweise:
+
+1.  **Kanban/Board-Ansicht ("HisQu Aufgaben" o.ä.):**
+    * **Spalten nach Status:** Zeigt Issues gruppiert nach ihrem Bearbeitungsstatus: `Todo` (Zu erledigen), `In Progress` (In Arbeit), `Erwartet Review` (Fertig, wartet auf Prüfung), `Done` (Abgeschlossen).
+    * **Verschieben:** Ziehe Issues per Drag & Drop in die nächste Spalte, um ihren Status zu aktualisieren.
+    * **Infos auf Karten:** Zeigt Titel, Assignee, Labels, ggf. Aufwand ("Size") direkt an.
+
+2.  **Tabellenansicht:**
+    * **Überblick:** Listet Issues zeilenweise mit konfigurierbaren Spalten (Feldern) auf. Gut für Sortierung und Massenbearbeitung.
+    * **Bearbeiten:** Viele Felder (Status, Assignee, Labels) können direkt in der Tabelle geändert werden.
+
+3.  **Timeline-Ansicht:**
+    * **Planung:** Visualisiert Issues auf einer Zeitachse. Nützlich, wenn Issues Start- und Enddaten haben (diese müssen als Felder im Projekt konfiguriert und an Issues gepflegt werden, aktuell weniger relevant für uns).
+
+### 12.2 Issues verwalten
+
+* **Zum Projekt hinzufügen:**
+    * Direkt im Board über "Add item".
+    * Aus einem Repository heraus über die Issue-Seitenleiste > "Projects".
+    * Automatisch (falls Workflows dafür eingerichtet sind).
+* **Status pflegen:** Halte das **"Status"**-Feld immer aktuell (entsprechend der Kanban-Spalte).
+* **Zuweisen:** Weise Issues einem **Assignee** zu.
+* **Labels verwenden:** Nutze Labels zur Kategorisierung (siehe nächster Abschnitt).
+
+---
+
+## 13. Labels im HisQu Projekt
+
+Labels dienen der thematischen Einordnung und sind entscheidend für das Filtern im Projektboard und in den Repositories.
+
+### 13.1 Projektspezifische Labels (Partner/Teilprojekt)
+
+* **`DHI Rom`**: Für alle Issues, an denen das DHI Rom beteiligt ist, die mehr als ein Teammitglied betreffen aber nur einen Assignee haben. 
+* **`FactGrid`**: Für alle Issues, an denen FactGrid beteiligt ist, die mehr als ein Teammitglied betreffen aber nur einen Assignee haben. 
+* **`FSU`**: Für alle Issues, an denen die FSU beteiligt ist, die mehr als ein Teammitglied betreffen aber nur einen Assignee haben. 
+* **`Germania Sacra`**: Für alle Issues, an denen die Germania Sacra beteiligt ist, die mehr als ein Teammitglied betreffen aber nur einen Assignee haben. 
+
+### 13.2 Status / Workflow Labels
+
+* **`Wird nicht behoben`**: Tickets, die nicht umgesetzt werden.
+* **`Zurückgestellt`**: Tickets, deren Bearbeitung später erfolgt.
+* **`Duplikat`**: Issue oder Pull Request existiert bereits.
+
+### 13.3 Kollaborations-Labels
+
+* **`Diskussion`**: Ungeklärte Fragen zum Vorgehen; benötigt Input.
+* **`Dokumentation`**: Betrifft Verbesserungen oder Erstellung von Dokumentation.
+
+*(Labels wie `Bug` oder `Feature` können zusätzlich verwendet werden, um die Art des Issues zu kennzeichnen, falls im Template definiert)*
+
+---
+
+## 14. Size im im HisQu Projekt
+
+Einordnung der Size eines Issues dienen der Bestimmung des zeitlichen Umfangs einer Aufgabe und sind entscheidend für die Zuweisung von Aufgaben für ein Teammitglied (in der Timeline sollten pro Woche nicht Aufgaben mit einem Umfang einem höheren zeitlichen Umfang als der Wochenarbeitszeit zugewiesen werden).
+
+* **XS**: Für alle Issues mit einer Dauer < 1 Stunde: Sehr kleine Aufgaben, oft nur ein paar Minuten: z. B. Schreibfehler korrigieren, eine Variable umbenennen, README anpassen.
+
+* **S**: Für alle Issues mit einer  Dauer 1–4 Stunden: Kleine, klar umrissene Tasks: z. B. eine Funktion ergänzen, kleine Tests schreiben, einen Bug fixen.
+
+* **M**: Für alle Issues mit einer Dauer  4–8 Stunden (≈ 1 Arbeitstag): Mittlere Aufgaben, die man an einem Tag erledigen kann: z. B. eine Komponente bauen, ein Datenmodell erweitern.
+
+*  **L**: Für alle Issues mit einer Dauer 2–4 Arbeitstage: Größere Tasks, die mehrere Teilaspekte haben, eventuell Aufteilung sinnvoll: z. B. neue Feature-Implementierung, Refactoring größerer Module.
+  
+* **XL**: Für alle Issues mit einer Dauer > 1 Woche / mehrere Arbeitstage: Sehr große Aufgaben, die bitte immer in Teil-Issues oder Unteraufgaben zerlegt werden sollten: z. B. Systemarchitektur ändern, große Migrationen.
+
+---
+
+## 15. Filtern & Suchen im Projektboard
+
+Nutze die Filterleiste oben im Projektboard (`Filter by keyword or field`), um gezielt Informationen zu finden:
+
+* **Nach Person filtern:** Gib `@me` ein (deine Issues) oder `@<username>` (Issues einer anderen Person).
+* **Nach Label filtern:** Gib `label:"DHI Rom"` ein (Anführungszeichen bei Leerzeichen nötig) oder `label:FSU`. Mehrere Labels: `label:FSU,Dokumentation`.
+* **Nach Status filtern:** Gib `status:"In Progress"` ein oder wähle es aus dem Dropdown.
+* **Nach Text filtern:** Gib Suchbegriffe ein (durchsucht Titel/Body).
+* **Nach Repository filtern:** Gib `repo:HisQu/repository-name` ein.
+* **Kombinieren:** Verknüpfe mehrere Filter (z.B. `status:"In Progress" label:FSU assignee:@me`).
+
+**Gespeicherte Ansichten:** Häufig genutzte Filterkombinationen können als eigene Ansicht (neuer Tab im Projekt) gespeichert werden.
+
+---
+
 [Zurück zur Übersicht](https://github.com/HisQu/.github/wiki)<br />
 [Zurück zur Git-Landing Page](https://github.com/HisQu)<br />
 [zur HisQu-Webseite](https://www.hisqu.de/)<br />
@@ -462,4 +642,3 @@ build/
        **Fedora:** sudo dnf install git -y
        **Arch/ Manjaro:** sudo pacman -S git
        **openSUSE:** sudo zypper install git
-    
