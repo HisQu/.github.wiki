@@ -33,6 +33,7 @@ Syntax: [[Link Text | Target Page#Section]]
 - [[SOP Onboarding]]
 
 # 2. Templates
+- [[TEMPLATE PyProject]]
 - [[TEMPLATE SOPs]]
 - [[TEMPLATE Wiki Page]]
 
