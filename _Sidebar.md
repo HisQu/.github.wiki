@@ -9,7 +9,7 @@ Syntax: [[Link Text | Target Page#Section]]
   - Does not support spaces in file names, use "-" instead of " " (e.g. "Best-Coding-Practices.md").
 - Section: 
   - Optional
-  - Names of the section to link to. 
+  - Name of the section to link to. 
   - Must match exactly (case-sensitive) the header text in the target page.
 
 --->
