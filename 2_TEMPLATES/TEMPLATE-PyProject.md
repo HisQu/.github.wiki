@@ -142,4 +142,4 @@ mytool = "your_package.cli:main"
 
 **Siehe auch:**  
 - [[Best Coding Practices | GUIDE Best Coding Practices#Pythonprojekt Standards]] für Details
-- [[GitHub Guide | GUIDE GitGuide#Submodules]] für Git Submodules
+- [[GitHub Guide | GUIDE-Git#2-submodules]] für Git Submodules

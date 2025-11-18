@@ -26,7 +26,7 @@ Syntax: [[Link Text | Target Page#Section]]
 
 ### [[Data Infrastructure | GUIDE Data Infrastructure]]
 
-### [[GitHub-Guide | GUIDE GitGuide]]
+### [[GitHub-Guide | GUIDE-Git]]
 
 
 # 1. SOPs
