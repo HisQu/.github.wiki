@@ -3,6 +3,17 @@
 > **Minimal `pyproject.toml` für neue Python-Projekte**  
 > Vollständige Erklärung: [[Pythonprojekt Standards | GUIDE Best Coding Practices#Pythonprojekt Standards]]
 
+## Inhalt
+
+1. [Ordnerstruktur (src-layout)](#ordnerstruktur-src-layout)
+2. [Minimal `pyproject.toml`](#minimal-pyprojecttoml)
+3. [Setup & Verwendung](#setup--verwendung)
+4. [Migration von requirements.txt](#migration-von-requirementstxt)
+5. [Häufige Anpassungen](#häufige-anpassungen)
+6. [Troubleshooting](#troubleshooting)
+
+---
+
 ## Ordnerstruktur (src-layout)
 
 ```
@@ -23,7 +34,7 @@ project-name/
 ```toml
 # === Build System ===========================
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 # === Project Metadata ====================
@@ -45,13 +56,14 @@ dependencies = [
     "pandas>=2.0",
     
     # Git Submodules (Development)
-    # "gta @ git+ssh://git@github.com/HisQu/GTA.git@main",
+    # "gta @ git+https://github.com/HisQu/GTA.git@main",
     
     # Git Submodules (Production - mit commit hash)
-    # "gta @ git+ssh://git@github.com/HisQu/GTA.git@abc123def",
+    # "gta @ git+https://github.com/HisQu/GTA.git@abc123def",
 ]
 
 # === Optional Dependencies ===============
+# Requires pip ≥ 25.1, update with `python -m pip install --upgrade pip`
 [dependency-groups]
 dev = [
     "pytest>=8",
