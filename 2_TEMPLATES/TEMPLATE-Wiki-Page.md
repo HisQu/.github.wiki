@@ -9,6 +9,28 @@ Multiline Comment (not rendered in Markdown)
 
 Benutze ausschließlich Überschriften der Ebene 1-2 (H1-H2), denn Header 3 machen die side-bar zu unübersichtlich!
 
+
+<br>
+
+
+Benutze Trennlinien und den Inhaltsverzeichnis
+
+---
+**Table of Contents / Inhaltsverzeichnis**
+
+<!--- TOC --->
+
+1. [Header](#header)
+   1. [Sub-Header](#sub-header)
+   2. [Sub-Header](#sub-header-1)
+2. [Header](#header-1)
+
+
+<!-- tocstop -->
+<!-- /toc -->
+---
+
+
 <!--- ------------------------------------------------------------ --->
 <!--- ------------------------------------------------------------ --->
 <br>
