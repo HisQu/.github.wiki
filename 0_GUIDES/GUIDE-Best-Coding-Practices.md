@@ -1,22 +1,3 @@
-<!--  
-
-Änderungen:
-- Bitte EINE gut strukturierte Datei: 
-  - Ich will mich nicht erinnern müssen, wo jetzt was stand. 
-  - URLs können zentral aufgelistet werden
-  - Wenn das Mausread brennt: 
-    - STRG + F
-    - Table of content
-    - Beispiele in 
-- Der Schreibstil ist VIEL zu verbos. Muss umgeschrieben werden. Keiner hat Zeit, das alles zu lesen. 
-- 
-
--->
-
-
-<!--- ------------------------------------------------------------- -->
-<!--- ------------------------------------------------------------- -->
-<!--- ------------------------------------------------------------- -->
 
 ## Inhalt
 
@@ -676,15 +657,20 @@ myproject/                          myproject/
   - Einheitliche Konfiguration in `pyproject.toml`, unabhängig von der internen Struktur unter `src/`:  
     → Tools müssen nur wissen, dass der importierbare Code unter `src/` liegt, und nicht, wie viele Ebenen darunter.
 
+[`sys.path`]: https://www.geeksforgeeks.org/python/sys-path-in-python/
 
-- **Warum zusätzlich `src/mein_projekt/` als Paketordner?**  
-  - *Das ist 100% Absicht*: `./mein_projekt/src/mein_projekt`
-  - Der zusätzliche Paketordner verhindert, dass Tools `src/` selbst als Paket aufnehmen.
+- **Warum zusätzlich `src/myprojekt/` als Paketordner?**  
+  - *Das ist 100% Absicht*: `./myprojekt/src/myprojekt`
+  - Ohne den Unterordner `myprojekt/` lägen alle Pakete direkt unter `src/` auf [`sys.path`] und es gäbe keinen gemeinsamen Namespace `myprojekt`.
   - Saubere Trennung von Repository und Python-Namespace:
     - Der äußerste Ordner benennt das *Repository* (wird von der Installation nicht verwendet).
     - Der innere Ordner benennt das *Python-Paket*, das sich mit `import mein_projekt` importieren lassen wird.
-  - Erweiterung auf *Monorepo* möglich: Unterstützung mehrerer *unabhängiger* Pakete im selben Repo (``src/pkg_a``, ``src/pkg_b``, ... ).
-    - *ABER:* Viele tools erwarten, dass *genau ein Paket* pro `src` existiert, weil sie nicht mehrere Distributionsnamen pro build unterstützen. (*Multi-package* geht, benötigt aber mehr Konfiguration!)
+  - Das Ermöglicht absolute Import-Pfade, z.b.: `from myprojekt.package import module`:
+    - Andernfalls müssen *relative Imports* oder *Bare-Imports* benutzt werden, diese sind ungeeignet:
+    - ***Relative Imports*** sind imports mit `.` (`from .package import module`). Sie funktionieren nur, wenn das Modul als Teil eines Pakets ausgeführt wird (z. B. `python -m myprojekt.package.module`). Wird es stattdessen direkt aus `src/` als Skript gestartet, endet das in `ImportError: attempted relative import with no known parent package`. Damit wird lokales Arbeiten an isolierten Modulen `python src/...py` fehleranfällig, und man ist faktisch an paketbasierte Entry-Points (`python -m ...`) gebunden.
+    - ***Bare-Imports*** sind Imports, die so tun, als wäre der aktuelle Ordner schon auf oberster Ebene. `import module` funktioniert dann nur zur runtime, und auch nur weil `module` zufällig auf [`sys.path`] liegt, weil im selben aktuellen Ordner. Statische tools wie Pylance sehen aber keinen runtime-Kontext und erwarten den vollen Pfad `myprojekt.package.module`; damit ist statische Analyse innerhalb `myprojekt` falsch, weil `module` kein Top-Level-Modul ist. Ohne verlässliche statische Code-Analyse (Refactoring, Jump-to-definition, Auto-Import) sollte nicht entwickelt werden.
+  - Das ermöglicht Erweiterung auf *Monorepo*: Unterstützung mehrerer *unabhängiger* Pakete im selben Repo (``src/pkg_a``, ``src/pkg_b``, ... ).
+    - *ABER:* Die meisten Standard-Setups gehen von *genau einem* Hauptpaket unter `src/` aus. Mehrere unabhängige Pakete unter `src/` sind möglich, erfordern aber explizite Konfiguration im `pyproject.toml` (Custom package discovery).
 
 
 - **Nachteile:**  
