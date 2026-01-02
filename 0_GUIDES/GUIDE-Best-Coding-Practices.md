@@ -957,5 +957,6 @@ Eine gute Projektstruktur endet nicht bei der technischen Organisation des Repos
 
 
 <br /><br />
-[Konkrete Programmierstandards und Werkzeuge](../coding-practices/concrete/)  
-[Zurück zu Übersicht](https://github.com/HisQu)
+[Zurück zur Wiki-Startseite](https://github.com/HisQu/.github/wiki)
+[Zurück zur HisQu-Landing-Page](https://github.com/HisQu)
+[zur HisQu-Webseite](https://www.hisqu.de/)<br />
