@@ -40,5 +40,8 @@ Für die kollaborative Datenablage nutzen wir die Cloud der Friedrich-Schiller-U
 
 
 
-
-[Zurück zu Übersicht](https://github.com/HisQu)
+---
+<br /><br />
+[Zurück zur Wiki-Startseite](https://github.com/HisQu/.github/wiki)<br />
+[Zurück zur HisQu-Landing-Page](https://github.com/HisQu)<br />
+[zur HisQu-Webseite](https://www.hisqu.de/)<br />
