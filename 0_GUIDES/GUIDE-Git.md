@@ -632,8 +632,8 @@ Nutze die Filterleiste oben im Projektboard (`Filter by keyword or field`), um g
 
 ---
 
-[Zurück zur Übersicht](https://github.com/HisQu/.github/wiki)<br />
-[Zurück zur Git-Landing Page](https://github.com/HisQu)<br />
+[Zurück zur Wiki-Startseite](https://github.com/HisQu/.github/wiki)
+[Zurück zur HisQu-Landing-Page](https://github.com/HisQu)
 [zur HisQu-Webseite](https://www.hisqu.de/)<br />
 
 
