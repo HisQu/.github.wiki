@@ -27,7 +27,7 @@ Syntax: [[Link Text | Target Page#Section]]
 
 ### [[GitHub-Guide | GUIDE-Git]]
 
-### [[Quickstart-Guide | GUIDE-Quickstart]]
+### [[Quickstart-Guide | GUIDE‐Quickstart]]
 
 
 # 1. SOPs
