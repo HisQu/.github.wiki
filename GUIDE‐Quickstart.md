@@ -296,5 +296,5 @@ Damit der Quickstart nicht „magisch“ wirkt, sondern mithilfe dieses Wiki-Ein
 ---
 
 <br /><br />
-[Zurück zur Wiki-Startseite](https://github.com/HisQu/.github/wiki)
+[Zurück zur Wiki-Startseite](https://github.com/HisQu/.github/wiki)<br />
 [Zurück zur HisQu-Landing-Page](https://github.com/HisQu)
