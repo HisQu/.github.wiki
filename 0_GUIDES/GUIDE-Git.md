@@ -514,7 +514,7 @@ git reset --hard <reflog-hash>
 ## **11. HisQu-spezifische Git-Themen (separater Guide)**
 
 HisQu-spezifische Git-Themen sind in einem eigenen Guide beschrieben:  
-[GUIDE-GitHisQuSpecific](GUIDE-GitHisQuSpecific)
+[HisQu-Spezifischer-GitGuide](GUIDE-GitHisQuSpecific)
 
 ---
 <br /><br />
