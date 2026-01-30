@@ -25,7 +25,9 @@ Syntax: [[Link Text | Target Page#Section]]
 
 ### [[Data Infrastructure | GUIDE Data Infrastructure]]
 
-### [[GitHub-Guide | GUIDE-Git]]
+### [[GitHub-Guide - Allgemein | GUIDE-Git]]
+
+### [[Github-Guide - HisQu | GUIDE-GitHisQuSpecific]]
 
 ### [[Quickstart-Guide | GUIDE‐Quickstart]]
 
