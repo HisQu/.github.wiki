@@ -1,6 +1,6 @@
 # Git-Guide
 
-*Letztes Update: 26. Oktober 2025*
+*Letztes Update: 30. Januar 2026*
 
 ## Überblick
 
@@ -10,30 +10,26 @@ Es erklärt Schritt für Schritt alle grundlegenden Arbeitsabläufe und Best Pra
 Der Guide behandelt folgende Themen:
 
 1. [Repositorium in GitHub erstellen & lokal einrichten](#1-repositorium-in-github-erstellen--auf-dem-lokalen-gerät-einrichten)  
-2. [Submodules – externe Repositories einbinden](#2-submodules)  
+2. [Editable Installs & `pyproject.toml`](#2-editable-installs--pyprojecttoml)  
 3. [Neue Features oder Bugfixes entwickeln](#3-neues-feature-oder-bugfix-entwickeln)  
 4. [Merge Requests, Pull Requests, Issues & Commit Messages](#4-merge-requests-pull-requests-issues--commit-messages)  
-5. [Branches zurücksetzen & frühere Commits wiederherstellen](#5-branches-zurücksetzen--frühere-commits-wiederherstellen)  
-6. [Branching-Strategie](#6-branching-strategie)  
-7. [Contribution Guide (Contributing.md)](#7-contribution-guide)  
-8. [Eine ``.gitignore`` Datei benutzen](#8-gitignore-benutzen)  
-9. [Repositorium-Vorlagen](#9-template-repositories)
-10. [Github-Aktionen](#10-GitHub-Actions-erstellen-(Grundlagen))
-11. [Zweck des HisQu Projektboards](#11-Zweck-des-HisQu-Projektboards)
-12. [Das Projektboard nutzen](#12-Das-Projektboard-nutzen)
-13. [Labels im HisQu Projekt](#13-Labels-im-HisQu-Projekt)
-14. [Size im im HisQu Projekt](#14-Size-im-im-HisQu-Projekt)
-15. [Filtern & Suchen im Projektboard](#15-Filtern-&-Suchen-im-Projektboard)
+5. [Branching-Strategie](#5-branching-strategie)  
+6. [Contribution Guide (Contributing.md)](#6-contribution-guide)  
+7. [Eine `.gitignore` Datei benutzen](#7-gitignore-benutzen)  
+8. [Repositorium-Vorlagen](#8-template-repositories)  
+9. [GitHub Actions (Grundlagen)](#9-github-actions-grundlagen)  
+10. [Fehlerbehebung (Troubleshooting)](#10-fehlerbehebung-troubleshooting)  
+11. [HisQu-spezifische Git-Themen (separater Guide)](#11-hisqu-spezifische-git-themen-separater-guide)
 
-Wenn Sie bereits mit Git vertraut sind, empfiehlt es sich, direkt mit der [Branching-Strategie](#6-branching-strategie) zu beginnen.
+Wenn Sie bereits mit Git vertraut sind, empfiehlt es sich, direkt mit der [Branching-Strategie](#5-branching-strategie) zu beginnen.
 
 
 ---
 
 ## Maximen für alle mit `git` unerfahrenen Entwickler
 
-+ Halten Sie ihr Repositorium **sauber**. Dazu gehört eine gute Projektstruktur, aber auch das Überdenken, welche Dateien und Ordner auf das Repositorium commited werden. Kompilierte Dateien etwa, werden nicht mit hochgeladen.
-+ Verwenden Sie sogenannte **sprechende Commit-Strukutr** ([siehe Abschnitt 4](#4-merge-requests-pull-requests-issues--commit-messages)), damit einerseits die Repositoriumsgeschichte nachvollziehabrer ist, andererseits etwa ihr Commit als Nachricht zu einem dazugehörigen Issue referenziert wird.
++ Halten Sie Ihr Repositorium **sauber**. Dazu gehört eine gute Projektstruktur, aber auch das Überdenken, welche Dateien und Ordner auf das Repositorium committet werden. Kompilierte Dateien etwa, werden nicht mit hochgeladen.
++ Verwenden Sie sogenannte **sprechende Commit-Struktur** ([siehe Abschnitt 4](#4-merge-requests-pull-requests-issues--commit-messages)), damit einerseits die Repositoriumsgeschichte nachvollziehbarer ist, andererseits etwa Ihr Commit als Nachricht zu einem dazugehörigen Issue referenziert wird.
 + Jedes Projekt braucht eine **README.md**, die das Aufsetzen und die Nutzung durch den Benutzer instruiert.
 + Niemals **API-Schlüssel oder Passwörter** committen → Hierzu `.env` verwenden!
 + **Committe oft, aber logisch:** kleine, abgeschlossene Änderungen sind besser nachvollziehbar.
@@ -47,20 +43,20 @@ Wenn Sie bereits mit Git vertraut sind, empfiehlt es sich, direkt mit der [Branc
 > **Ziel** ist es hier, online auf der Plattform Github ein Repositorium, also sozusagen ein neues Projekt zu erstellen. Nach der Anleitung 1.1 ist das Repositorium nun online gespeichert.
 
 Öffnen Sie die [GitHub-Neues-Repositorium-Webseite](https://github.com/new), um ein neues Repositorium zu erstellen.
-``Achtung:`` Damit die zu HisQu gehörigen Repositorien möglichst einheitlich und standartisiert sind, sollten beim dem Erstellen das [offizielle HisQu-Template-Repository](https://github.com/HisQu/template-repository) als Vorlage benutzt werden.
-![image](newRepo.png)
-![image](newRepo2.png)
-![image](newRepo3.png)
+``Achtung:`` Damit die zu HisQu gehörigen Repositorien möglichst einheitlich und standardisiert sind, sollten beim Erstellen das [offizielle HisQu-Template-Repository](https://github.com/HisQu/template-repository) als Vorlage benutzt werden.
+![image](https://github.com/HisQu/.github/raw/main/media/newRepo.png)
+![image](https://github.com/HisQu/.github/raw/main/media/newRepo2.png)
+![image](https://github.com/HisQu/.github/raw/main/media/newRepo3.png)
 
-Schaue dir für eine Schritt-für-Schritt-Anleitung dazu diesen [Video-Videoausschnitt](https://youtu.be/cu0wDSdVGt0?t=364) an.
+Schaue dir für eine Schritt-für-Schritt-Anleitung dazu diesen [Videoausschnitt](https://youtu.be/cu0wDSdVGt0?t=364) an.
 
 ### 1.2 Repositorium klonen
 
-> Damit auf ihrem lokalen Gerät an dem Repositorium weiterentwickelt werden kann, müssen Sie sich zu erst eine Kopie auf ihren Rechner speichern.
+> Damit auf ihrem lokalen Gerät an dem Repositorium weiterentwickelt werden kann, müssen Sie sich zuerst eine Kopie auf ihren Rechner speichern.
 
 **Variante: ohne git-Befehle**
 Öffnen Sie das Repositorium und klicken Sie auf ``Code``. Wenn Sie sich nur einmalig den Code ziehen möchten, können sich den Code als ``.zip`` herunterladen.
-Wenn Sie allerdings an dem Projekt partizipieren möchten, Code nicht nur ausführen, sondern auch Änderungen teilen möchte, sollten Sie sich ``Git`` auf ihrem PC installieren.
+Wenn Sie allerdings an dem Projekt partizipieren möchten, Code nicht nur ausführen, sondern auch Änderungen teilen möchten, sollten Sie sich ``Git`` auf ihrem PC installieren.
 
 **Variante: mit git-Befehle**
 
@@ -86,7 +82,7 @@ sudo apt install git -y
 brew install git
 ```
 
-Sobald Sie Git auf ihrem Rechner installier haben, führen Sie Folgendes in dem Terminal aus (wobei Sie repository-url durch URL des zu klonenden Repositoriums ersetzen und projektverzeichnis durch den Namen des für das geklonte Repositorium erzeugten Ordners):
+Sobald Sie Git auf ihrem Rechner installiert haben, führen Sie Folgendes in dem Terminal aus (wobei Sie repository-url durch die URL des zu klonenden Repositoriums ersetzen und projektverzeichnis durch den Namen des für das geklonte Repositorium erzeugten Ordners):
 
 **Für alle Betriebssysteme:**
 
@@ -99,47 +95,26 @@ cd <projektverzeichnis>
 
 ---
 
-## **2. Submodules**
+## **2. Editable Installs & `pyproject.toml`**
 
-> Submodules ermöglichen es, ein anderes Git-Repositorium als Untermodul in ihr Projekt einzubinden. Dies ist besonders praktisch, um **gemeinsam Libraries** oder **konstante Datenquellen** zu nutzen.
+> Im HisQu-Umfeld nutzen wir **keine Submodules** mehr, sondern **editable installs** (PEP 660). Damit bleiben Abhängigkeiten im lokalen Workspace editierbar, und Änderungen wirken sofort.
 
-### 2.1 Submodule hinzufügen
+### 2.1 Kurz erklärt
 
-```bash
-git submodule add <repository-url>
-git add .gitmodules
-git commit -m "add submodule"
-git push
-```
-
-> *Erstellt den Verweis und speichert die Submodulkonfiguration in `.gitmodules`.*
-
-### 2.2 Repository mit Submodules klonen
+- Die zentrale Datei ist `pyproject.toml` (Abhängigkeiten, Metadaten, Build-Setup).
+- Für die Entwicklung installierst du das Projekt im Editable-Mode.
 
 ```bash
-git clone <repository-url>
-cd <repository-pfad>
-git submodule update --init --recursive
+pip install -e .
+# mit dev-Abhängigkeiten:
+pip install -e ".[dev]"
 ```
 
-> *Initialisiert und lädt alle Submodule (auch verschachtelte).*
+> *So bleibt der Code direkt bearbeitbar, ohne nach jeder Änderung neu zu installieren.*
 
-### 2.3 Submodule aktualisieren
-
-```bash
-git submodule update --remote --merge <submodule-name>
-```
-
-> *Zieht die neuesten Commits des Submoduls (z. B. für geteilte Libraries).*
-
-Branch ändern:
-
-```bash
-git submodule set-branch -b <branch> <submodule-name>
-git submodule update --remote <submodule-name>
-```
-
-> *Wechselt das Submodul auf einen anderen Entwicklungszweig.*
+**Referenzen:**  
+- [TEMPLATE-Reposiries](https://github.com/HisQu/template-repository) 
+- [GUIDE-Best-Coding-Practices](https://github.com/HisQu/.github/wiki/GUIDE-Best-Coding-Practices#Pythonprojekt-Standards) – siehe PEP 660
 
 ---
 
@@ -158,6 +133,7 @@ git checkout -b feature/<feature-name>
 ```
 
 > *Erstellt einen neuen Branch für dein Feature, basierend auf dem aktuellen Entwicklungsstand.*
+Warum `main` oder `dev`? Siehe [Branching-Strategie](#5-branching-strategie).
 
 ### 3.2 Änderungen committen & pushen
 
@@ -169,7 +145,7 @@ git commit -m "feat: <beschreibung>"
 git push -u origin feature/<feature-name>
 ```
 
-> *`git add .` fügt alle Änderungen hinzu, `commit` speichert sie lokal, `push` lädt sie auf GitHub hoch.*
+> *`git add .` staged alle Änderungen – außer Dateien aus der `.gitignore` (siehe [Abschnitt 7](#7-gitignore-benutzen)). `commit` speichert sie lokal, `push` lädt sie auf GitHub hoch.*
 
 ### 3.3 Bugfix-Branch erstellen
 
@@ -182,6 +158,7 @@ git checkout -b bugfix/<bug-name>
 ```
 
 > *Erstellt einen neuen Branch zur gezielten Fehlerbehebung auf Basis des aktuellen Entwicklungsstands.*
+Warum `main` oder `dev`? Siehe [Branching-Strategie](#5-branching-strategie).
 
 Nachdem der Fehler behoben wurde, können die Änderungen wie gewohnt committet und gepusht werden:
 
@@ -191,7 +168,7 @@ git commit -m "fix: <kurze Fehlerbeschreibung>"
 git push -u origin bugfix/<bug-name>
 ```
 
-> *So bleibt jede Korrektur sauber dokumentiert und kann über einen Pull Request in den Hauptzweig integriert werden.*
+> *`git add .` staged alle Änderungen – außer Dateien aus der `.gitignore` (siehe [Abschnitt 7](#7-gitignore-benutzen)). So bleibt jede Korrektur sauber dokumentiert und kann über einen Pull Request in den Hauptzweig integriert werden.*
 
 ---
 
@@ -216,7 +193,7 @@ Vorgehen auf der GitHub-Webseite:
 1. Branch pushen
 2. GitHub → Compare & pull request
 3. Beschreibung hinzufügen
-4. Reviewer auswählen, Review abwarten und bei konstruktivem Review den Code anpasse. Dann Starte wieder bei beim Branch pushen.
+4. Reviewer auswählen, Review abwarten und bei konstruktivem Review den Code anpassen. Dann starte wieder beim Branch-Push.
 
 > Ein Pull Request ermöglicht sauberes Team-Review und hält den Code stabil.
 
@@ -267,104 +244,7 @@ Das sorgt für bessere Nachvollziehbarkeit und hält den Projektkontext transpar
 
 ---
 
-## **5. Branches zurücksetzen & frühere Commits wiederherstellen**
-
-**Warum überhaupt zurücksetzen?**
-
-> Manchmal verschlimmbessert man etwas: ein fehlerhafter Merge, ein missglücktes Refactoring, versehentlich eingecheckte Dateien/Secrets, oder ein Experiment, das den Build zerlegt. In solchen Fällen hilft es, den Branch auf einen bekannten guten Zustand zurückzusetzen oder einzelne frühere Commits gezielt wiederherzustellen. Ziel: schnell wieder arbeits- und releasefähig werden – ohne langfristig Chaos zu hinterlassen.
-
-**die drei Operationen:**
-
-- ``git reset`` schreibt die lokale Historie um (gefährlich bei geteilten Branches).
-- ``git revert`` erstellt einen neuen Commit, der Änderungen rückgängig macht (historienfreundlich).
-- ``git reflog`` zeigt dir, wo HEAD zuletzt war
-
-**doch wann sollte man was nutzen?**
-
-- **Kleiner Fehler** im geteilten Branch (main/dev) → ``git revert``
-- **Lokaler Feature-Branch** verschlimmbessert und noch nicht geteilt → ``git reset --hard <good-hash>``
-- Remote ist korrekt, **lokale Kopie kaputt** → ``git reset --hard origin/<branch>``
-- **Nur einzelne Dateien defekt** → ``git restore --source=<hash> -- <file>``
-- **Panik** → ``git reflog ansehen``
-
-### 5.1 Branch auf Remote-Zustand zurücksetzen
-
-Hierbei wird der Fortschritt in dem branch verworfen und auf den Remotestand zurückgesetzt.
-
-```
-git fetch origin
-git reset --hard origin/<branch>
-```
-
-> *Setzt den lokalen ``<branch>``  exakt auf den Zustand von ``origin/<branch>`` zurück.*
-
-### 5.2 Vorherigen Commit ansehen
-
-```
-git checkout <commit-hash>
-# oder moderner:
-# git switch --detach <commit-hash>
-
-# zurück zum Arbeitsbranch:
-git checkout <branch>
-# oder: git switch <branch>
-```
-
-> *Ermöglicht eine read-only-Sicht auf einen alten Stand, um zu prüfen, ob das der „gute“ Zustand ist.*
-
-### 5.3 Branch hart auf alten Commit zurücksetzen
-
-1. Backup-Branch anlegen
-
-```
-git branch backup/<branch>-pre-reset
-
-```
-
-2. Hard Reset durchführen:
-
-```
-git reset --hard <commit-hash>
-git push --force origin <branch>   # nur nach Absprache in Team-Branches!
-```
-
-> *Setzt den Branch auf ``<commit-hash>`` zurück. Mit ``--force`` überschreibst du den Remote-Verlauf. Dies sollte mir ihren Kollegen zurvor abgesprochen werden.*
-
-### 5.4 Änderungen rückgängig machen, ohne Historie umzuschreiben
-
-```
-git revert <commit-hash>
-# mehrere:
-git revert <hash1> <hash2> <hash3>
-```
-
-> *Erzeugt einen neuen Commit, der die Änderungen rückgängig macht. Sicher für ``main/dev``.*
-
-### 5.5 Einzelne Dateien aus früherem Commit wiederherstellen
-
-```
-# Datei wie in <commit-hash> wiederherstellen:
-git checkout <commit-hash> -- path/to/file
-
-# alternativ:
-git restore --source=<commit-hash> -- path/to/file
-
-git commit -m "revert(file): restore path/to/file from <commit-hash>"
-```
-
-> *Praktisch, wenn nur 1–2 Dateien „kaputt“ sind, nicht der ganze Branch.*
-
-### 5.6 Alle verschlimmbessert? Dann ein Rollback zu einem vorherigen hash
-
-```
-git reflog
-# gewünschten früheren HEAD wählen und zurückspringen:
-git reset --hard <reflog-hash>
-```
-
----
-
-## **6. Branching-Strategie**
+## **5. Branching-Strategie**
 
 > Branches lassen sich gut wie die Äste eines Baumes vorstellen: Der Hauptzweig (``main``) bildet den stabilen Stamm, von dem sich kleinere Entwicklungsäste (``dev``, ``feature/...``, ``fix/...``) abzweigen. Jeder Branch steht für einen bestimmten Zweck. Diese Struktur hilft dabei, Änderungen sauber zu trennen, parallel zu entwickeln und jederzeit einen stabilen Hauptcode beizubehalten.
 
@@ -382,13 +262,13 @@ git reset --hard <reflog-hash>
 
 ---
 
-## **7. Contribution Guide**
+## **6. Contribution Guide**
 
 **Code of Conduct**
 
 > Der Contribution Guide (``Contributing.md``) beschreibt, wie Sie aktiv zum Projekt beitragen können (durch neue Features, Bugfixes oder Verbesserungen). Er dient als Orientierung, um eine einheitliche Arbeitsweise sicherzustellen und die Zusammenarbeit im Team effizient zu gestalten. Durch klar definierte Schritte und Standards wird gewährleistet, dass alle Beiträge nachvollziehbar, testbar und konsistent mit dem bestehenden Code umgesetzt werden.
 
-### 7.1 Wie beitragen
+### 6.1 Wie beitragen
 
 - **Bugs:** Issue mit reproduzierbaren Schritten erstellen.
 - **Features:** Vorab im Issue diskutieren.
@@ -398,13 +278,13 @@ git reset --hard <reflog-hash>
   - Standards einhalten ([Coding Practices](../README.md))
   - PR mit sinnvoller Beschreibung einreichen
 
-### 7.2 Entwicklungsumgebung
+### 6.2 Entwicklungsumgebung
 
 1. [Virtuelle Umgebung]()<!-- set referenz later when theres a specific entry at the wikie->
 2. [Dependencies installieren]()<!-- set referenz later when theres a specific entry at the wikie->
 3. [`.env` einrichten]()<!-- set referenz later when theres a specific entry at the wikie->
 
-### 7.3 Commit-Konventionen
+### 6.3 Commit-Konventionen
 
 ```
 feat: add new API endpoint
@@ -415,7 +295,7 @@ test: add unit tests for parser
 
 ---
 
-## **8. .gitignore benutzen**
+## **7. .gitignore benutzen**
 
 > Die Datei ``.gitignore`` legt fest, welche Dateien Git nicht versionieren soll. Sie verhindert, dass unnötige oder sensible Daten in das Repository gelangen – etwa kompilierte Dateien, temporäre Logs oder private Konfigurationsdaten. Gerade bei sensiblen Informationen wie API-Schlüsseln oder Zugangsdaten in einer .env-Datei ist Vorsicht geboten: Werden solche Dateien versehentlich hochgeladen, können sie über Commit-Hashes oder den Git-Verlauf rekonstruiert und missbräuchlich verwendet werden. Ebenso schützen Sie Ihr Repository davor, mit großen oder automatisch generierten Dateien (z. B. aus Build- oder Cache-Verzeichnissen) „zugemüllt“ zu werden, die keinen Mehrwert für die Versionskontrolle haben.
 
@@ -438,17 +318,17 @@ build/
 
 ---
 
-## **9. Template Repositories**
+## **8. Template Repositories**
 
 > Ein Template Repository dient als vorgefertigte Projektvorlage, die eine konsistente Struktur und bewährte Standards für neue Repositories bereitstellt. Dadurch sparen Sie Zeit beim Setup, vermeiden wiederkehrende Fehler und stellen sicher, dass alle Projekte auf derselben technischen Basis aufbauen. Templates enthalten häufig bereits eine sinnvolle Ordnerstruktur, eine passende .gitignore, vorkonfigurierte Linter- und CI-Workflows sowie Vorlagen für Dateien wie ``README``, ``LICENSE`` oder ``.env``. So müssen Sie nicht bei jedem neuen Projekt bei null beginnen, sondern können direkt mit der eigentlichen Entwicklung starten – einheitlich, effizient und fehlerresistent.
 
-### 9.1 Verwendung
+### 8.1 Verwendung
 
 1. Template auswählen → „Use this template“
 2. Neues Repository erstellen
 3. Projekt anpassen (README, `.env`, Pipelines)
 
-### 9.2 Best Practices
+### 8.2 Best Practices
 
 - Immer das **offizielle HisQu-Template** verwenden.
 - Nach Erstellung prüfen:
@@ -458,7 +338,7 @@ build/
 
 ---
 
-## 10. GitHub Actions erstellen (Grundlagen)
+## **9. GitHub Actions (Grundlagen)**
 
 1.  **Verzeichnis:** Workflows sind YAML-Dateien im Verzeichnis `.github/workflows/` deines Repositories.
 2.  **Struktur einer Workflow-Datei (`*.yml`):** Ein einfacher Workflow könnte so aussehen:
@@ -484,7 +364,7 @@ build/
         * `uses:` Nutzt fertige Marketplace Actions.
         * `run:` Führt Shell-Befehle aus.
 
-### 10.2 Initialer Sync im NEUEN Repository (Labels)
+### 9.2 Initialer Sync im NEUEN Repository (Labels)
 
 Nachdem ein *neues* Repo aus dem Template erstellt wurde, müssen die Labels *einmalig manuell* synchronisiert werden:
 
@@ -496,7 +376,7 @@ Nachdem ein *neues* Repo aus dem Template erstellt wurde, müssen die Labels *ei
 6.  Klicke auf "Run workflow".
     * *Dieser Workflow nutzt das Standard `GITHUB_TOKEN` des neuen Repos und benötigt keine spezielle Konfiguration.*
 
-### 10.3 Sync zu BESTEHENDEN Repositories (Labels & Issue Templates)
+### 9.3 Sync zu BESTEHENDEN Repositories (Labels & Issue Templates)
 
 Um Labels und Issue Templates auf *bereits existierende* Repositories anzuwenden oder diese nachträglich zu aktualisieren:
 
@@ -509,7 +389,7 @@ Um Labels und Issue Templates auf *bereits existierende* Repositories anzuwenden
     * `force_update_issue_templates`: `true`, um existierende Issue Templates im Ziel-Repo zu überschreiben. Standard: `false`.
 4.  **Benötigt PAT:** Dieser Workflow braucht ein **Personal Access Token (PAT)** mit erweiterten Rechten, da er von *einem* Repo auf *viele andere* zugreift.
 
-### 10.4 Personal Access Token (PAT) für Sync erstellen
+### 9.4 Personal Access Token (PAT) für Sync erstellen
 
 Das `Sync Settings to Existing Repos`-Workflow benötigt ein Token mit Rechten für das Template-Repo und alle Ziel-Repos.
 
@@ -526,7 +406,7 @@ Das `Sync Settings to Existing Repos`-Workflow benötigt ein Token mit Rechten f
 
 **Sicherheitshinweis:** Erstelle Tokens immer mit den minimal nötigen Rechten. Das Token läuft ab (z.B. 90 Tage) und muss dann neu erstellt/aktualisiert werden.
 
-### 10.5 Wichtige Konzepte (Kurz)
+### 9.5 Wichtige Konzepte (Kurz)
 
 * **Secrets:** Sicheres Speichern von sensiblen Daten (wie PATs) über `secrets.SECRET_NAME` im Workflow.
 * **Permissions:** Der `permissions:` Block in Workflows definiert die Rechte des Standard `GITHUB_TOKEN`.
@@ -534,101 +414,107 @@ Das `Sync Settings to Existing Repos`-Workflow benötigt ein Token mit Rechten f
 
 ---
 
-## 11. Zweck des HisQu Projektboards
+## **10. Fehlerbehebung (Troubleshooting)**
 
-Das zentrale HisQu Projektboard (im `Projects`-Tab der `HisQu`-Organisation) dient dazu:
+**Warum überhaupt zurücksetzen?**
 
-* Einen **Gesamtüberblick** über alle relevanten Issues aus verschiedenen Repositories zu bieten.
-* Den **Fortschritt** von Aufgaben transparent zu machen (Status-Tracking).
-* Issues nach **Priorität**, **Zuständigkeit** (Assignee) und **Teilprojekt/Partner** zu ordnen.
-* Die Planung mittels **Kanban-Boards** und **Timeline** zu unterstützen.
+> Manchmal verschlimmbessert man etwas: ein fehlerhafter Merge, ein missglücktes Refactoring, versehentlich eingecheckte Dateien/Secrets oder ein Experiment, das den Build zerlegt. In solchen Fällen hilft es, den Branch auf einen bekannten guten Zustand zurückzusetzen oder einzelne frühere Commits gezielt wiederherzustellen. Ziel: schnell wieder arbeits- und releasefähig werden – ohne langfristig Chaos zu hinterlassen.
+
+**Die drei Operationen:**
+
+- ``git reset`` schreibt die lokale Historie um (gefährlich bei geteilten Branches).
+- ``git revert`` erstellt einen neuen Commit, der Änderungen rückgängig macht (historienfreundlich).
+- ``git reflog`` zeigt dir, wo HEAD zuletzt war.
+
+**Wann sollte man was nutzen?**
+
+- **Kleiner Fehler** im geteilten Branch (main/dev) → ``git revert``
+- **Lokaler Feature-Branch** verschlimmbessert und noch nicht geteilt → ``git reset --hard <good-hash>``
+- Remote ist korrekt, **lokale Kopie kaputt** → ``git reset --hard origin/<branch>``
+- **Nur einzelne Dateien defekt** → ``git restore --source=<hash> -- <file>``
+- **Panik** → ``git reflog ansehen``
+
+### 10.1 Branch auf Remote-Zustand zurücksetzen
+
+Hierbei wird der Fortschritt im Branch verworfen und auf den Remotestand zurückgesetzt.
+
+```
+git fetch origin
+git reset --hard origin/<branch>
+```
+
+> *Setzt den lokalen ``<branch>`` exakt auf den Zustand von ``origin/<branch>`` zurück.*
+
+### 10.2 Vorherigen Commit ansehen
+
+```
+git checkout <commit-hash>
+# oder moderner:
+# git switch --detach <commit-hash>
+
+# zurück zum Arbeitsbranch:
+git checkout <branch>
+# oder: git switch <branch>
+```
+
+> *Ermöglicht eine read-only-Sicht auf einen alten Stand, um zu prüfen, ob das der „gute“ Zustand ist.*
+
+### 10.3 Branch hart auf alten Commit zurücksetzen
+
+1. Backup-Branch anlegen
+
+```
+git branch backup/<branch>-pre-reset
+
+```
+
+2. Hard Reset durchführen:
+
+```
+git reset --hard <commit-hash>
+git push --force origin <branch>   # nur nach Absprache in Team-Branches!
+```
+
+> *Setzt den Branch auf ``<commit-hash>`` zurück. Mit ``--force`` überschreibst du den Remote-Verlauf. Dies sollte mit dem Team zuvor abgesprochen werden.*
+
+### 10.4 Änderungen rückgängig machen, ohne Historie umzuschreiben
+
+```
+git revert <commit-hash>
+# mehrere:
+git revert <hash1> <hash2> <hash3>
+```
+
+> *Erzeugt einen neuen Commit, der die Änderungen rückgängig macht. Sicher für ``main/dev``.*
+
+### 10.5 Einzelne Dateien aus früherem Commit wiederherstellen
+
+```
+# Datei wie in <commit-hash> wiederherstellen:
+git checkout <commit-hash> -- path/to/file
+
+# alternativ:
+git restore --source=<commit-hash> -- path/to/file
+
+git commit -m "revert(file): restore path/to/file from <commit-hash>"
+```
+
+> *Praktisch, wenn nur 1–2 Dateien „kaputt“ sind, nicht der ganze Branch.*
+
+### 10.6 Alle verschlimmbessert? Dann ein Rollback zu einem früheren Hash
+
+```
+git reflog
+# gewünschten früheren HEAD wählen und zurückspringen:
+git reset --hard <reflog-hash>
+```
 
 ---
 
-## 12. Das Projektboard nutzen
+## **11. HisQu-spezifische Git-Themen (separater Guide)**
 
-### 12.1 Hauptansichten
-
-Das Board hat mehrere Ansichten (Tabs), die wichtigsten für uns sind typischerweise:
-
-1.  **Kanban/Board-Ansicht ("HisQu Aufgaben" o.ä.):**
-    * **Spalten nach Status:** Zeigt Issues gruppiert nach ihrem Bearbeitungsstatus: `Todo` (Zu erledigen), `In Progress` (In Arbeit), `Erwartet Review` (Fertig, wartet auf Prüfung), `Done` (Abgeschlossen).
-    * **Verschieben:** Ziehe Issues per Drag & Drop in die nächste Spalte, um ihren Status zu aktualisieren.
-    * **Infos auf Karten:** Zeigt Titel, Assignee, Labels, ggf. Aufwand ("Size") direkt an.
-
-2.  **Tabellenansicht:**
-    * **Überblick:** Listet Issues zeilenweise mit konfigurierbaren Spalten (Feldern) auf. Gut für Sortierung und Massenbearbeitung.
-    * **Bearbeiten:** Viele Felder (Status, Assignee, Labels) können direkt in der Tabelle geändert werden.
-
-3.  **Timeline-Ansicht:**
-    * **Planung:** Visualisiert Issues auf einer Zeitachse. Nützlich, wenn Issues Start- und Enddaten haben (diese müssen als Felder im Projekt konfiguriert und an Issues gepflegt werden, aktuell weniger relevant für uns).
-
-### 12.2 Issues verwalten
-
-* **Zum Projekt hinzufügen:**
-    * Direkt im Board über "Add item".
-    * Aus einem Repository heraus über die Issue-Seitenleiste > "Projects".
-    * Automatisch (falls Workflows dafür eingerichtet sind).
-* **Status pflegen:** Halte das **"Status"**-Feld immer aktuell (entsprechend der Kanban-Spalte).
-* **Zuweisen:** Weise Issues einem **Assignee** zu.
-* **Labels verwenden:** Nutze Labels zur Kategorisierung (siehe nächster Abschnitt).
-
----
-
-## 13. Labels im HisQu Projekt
-
-Labels dienen der thematischen Einordnung und sind entscheidend für das Filtern im Projektboard und in den Repositories.
-
-### 13.1 Projektspezifische Labels (Partner/Teilprojekt)
-
-* **`DHI Rom`**: Für alle Issues, an denen das DHI Rom beteiligt ist, die mehr als ein Teammitglied betreffen aber nur einen Assignee haben. 
-* **`FactGrid`**: Für alle Issues, an denen FactGrid beteiligt ist, die mehr als ein Teammitglied betreffen aber nur einen Assignee haben. 
-* **`FSU`**: Für alle Issues, an denen die FSU beteiligt ist, die mehr als ein Teammitglied betreffen aber nur einen Assignee haben. 
-* **`Germania Sacra`**: Für alle Issues, an denen die Germania Sacra beteiligt ist, die mehr als ein Teammitglied betreffen aber nur einen Assignee haben. 
-
-### 13.2 Status / Workflow Labels
-
-* **`Wird nicht behoben`**: Tickets, die nicht umgesetzt werden.
-* **`Zurückgestellt`**: Tickets, deren Bearbeitung später erfolgt.
-* **`Duplikat`**: Issue oder Pull Request existiert bereits.
-
-### 13.3 Kollaborations-Labels
-
-* **`Diskussion`**: Ungeklärte Fragen zum Vorgehen; benötigt Input.
-* **`Dokumentation`**: Betrifft Verbesserungen oder Erstellung von Dokumentation.
-
-*(Labels wie `Bug` oder `Feature` können zusätzlich verwendet werden, um die Art des Issues zu kennzeichnen, falls im Template definiert)*
-
----
-
-## 14. Size im im HisQu Projekt
-
-Einordnung der Size eines Issues dienen der Bestimmung des zeitlichen Umfangs einer Aufgabe und sind entscheidend für die Zuweisung von Aufgaben für ein Teammitglied (in der Timeline sollten pro Woche nicht Aufgaben mit einem Umfang einem höheren zeitlichen Umfang als der Wochenarbeitszeit zugewiesen werden).
-
-* **XS**: Für alle Issues mit einer Dauer < 1 Stunde: Sehr kleine Aufgaben, oft nur ein paar Minuten: z. B. Schreibfehler korrigieren, eine Variable umbenennen, README anpassen.
-
-* **S**: Für alle Issues mit einer  Dauer 1–4 Stunden: Kleine, klar umrissene Tasks: z. B. eine Funktion ergänzen, kleine Tests schreiben, einen Bug fixen.
-
-* **M**: Für alle Issues mit einer Dauer  4–8 Stunden (≈ 1 Arbeitstag): Mittlere Aufgaben, die man an einem Tag erledigen kann: z. B. eine Komponente bauen, ein Datenmodell erweitern.
-
-*  **L**: Für alle Issues mit einer Dauer 2–4 Arbeitstage: Größere Tasks, die mehrere Teilaspekte haben, eventuell Aufteilung sinnvoll: z. B. neue Feature-Implementierung, Refactoring größerer Module.
-  
-* **XL**: Für alle Issues mit einer Dauer > 1 Woche / mehrere Arbeitstage: Sehr große Aufgaben, die bitte immer in Teil-Issues oder Unteraufgaben zerlegt werden sollten: z. B. Systemarchitektur ändern, große Migrationen.
-
----
-
-## 15. Filtern & Suchen im Projektboard
-
-Nutze die Filterleiste oben im Projektboard (`Filter by keyword or field`), um gezielt Informationen zu finden:
-
-* **Nach Person filtern:** Gib `@me` ein (deine Issues) oder `@<username>` (Issues einer anderen Person).
-* **Nach Label filtern:** Gib `label:"DHI Rom"` ein (Anführungszeichen bei Leerzeichen nötig) oder `label:FSU`. Mehrere Labels: `label:FSU,Dokumentation`.
-* **Nach Status filtern:** Gib `status:"In Progress"` ein oder wähle es aus dem Dropdown.
-* **Nach Text filtern:** Gib Suchbegriffe ein (durchsucht Titel/Body).
-* **Nach Repository filtern:** Gib `repo:HisQu/repository-name` ein.
-* **Kombinieren:** Verknüpfe mehrere Filter (z.B. `status:"In Progress" label:FSU assignee:@me`).
-
-**Gespeicherte Ansichten:** Häufig genutzte Filterkombinationen können als eigene Ansicht (neuer Tab im Projekt) gespeichert werden.
+HisQu-spezifische Git-Themen sind in einem eigenen Guide beschrieben:  
+[GUIDE-GitHisQuSpecific](GUIDE-GitHisQuSpecific)
 
 ---
 <br /><br />
