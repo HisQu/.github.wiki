@@ -1,5 +1,3 @@
-# Git-Guide
-
 *Letztes Update: 30. Januar 2026*
 
 ## Überblick
