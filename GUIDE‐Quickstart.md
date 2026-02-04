@@ -1,4 +1,4 @@
-# Quickstart Setup
+*Letztes Update: 04. Februar 2026*
 
 ## Inhalt
 
