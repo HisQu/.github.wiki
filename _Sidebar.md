@@ -19,7 +19,7 @@ Syntax: [[Link Text | Target Page#Section]]
 
 # 0. Guides
 <!--- Best-Coding-Practices.md --->
-### [[Best Coding Practices | GUIDE Best Coding Practices]]  
+### [[Best Coding Practices | GUIDE Grundlagen Git]]  
 * [[Pythonprojekt Standards | GUIDE Best Coding Practices#Pythonprojekt Standards]]  
 * [[Empfohlene Tools | GUIDE Best Coding Practices#Empfohlene Tools]]
 
