@@ -30,7 +30,7 @@ Syntax: [[Link Text | Target Page#Section]]
 ### Github:
 * [[Grundlagen | GUIDE Grundlagen Git]]
 * [[Projektmanagement | GUIDE Projektmanagement]]
-* [[Actions & CI | GUIDE GitHub Actions & Continuous-Integration]]
+* [[Actions & CI | GUIDE GitHub Actions and Continuous-Integration]]
 
 
 
