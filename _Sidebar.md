@@ -25,11 +25,17 @@ Syntax: [[Link Text | Target Page#Section]]
 
 ### [[Data Infrastructure | GUIDE Data Infrastructure]]
 
-### [[GitHub-Guide - Allgemein | GUIDE-Git]]
-
-### [[Github-Guide - HisQu | GUIDE-GitHisQuSpecific]]
-
 ### [[Quickstart-Guide | GUIDE‐Quickstart]]
+
+### Github:
+#### [[Grundlagen | GUIDE-Git]]
+
+#### [[Projektmanagement | GUIDE-GitHisQuSpecific]]
+
+#### [[Actions & CI | GUIDE-ContinuousIntegration]]
+
+
+
 
 
 # 1. SOPs
