@@ -1,4 +1,4 @@
-*Letztes Update: 30. Januar 2026*
+*Letztes Update: 04. Februar 2026*
 
 ## Überblick
 
@@ -15,11 +15,10 @@ Der Guide behandelt folgende Themen:
 6. [Contribution Guide (Contributing.md)](#6-contribution-guide)  
 7. [Eine `.gitignore` Datei benutzen](#7-gitignore-benutzen)  
 8. [Repositorium-Vorlagen](#8-template-repositories)  
-9. [GitHub Actions (Grundlagen)](#9-github-actions-grundlagen)  
-10. [Fehlerbehebung (Troubleshooting)](#10-fehlerbehebung-troubleshooting)  
-11. [HisQu-spezifische Git-Themen (separater Guide)](#11-hisqu-spezifische-git-themen-separater-guide)
+9. [Fehlerbehebung (Troubleshooting)](#9-fehlerbehebung-troubleshooting)  
+10. [HisQu-spezifische Git-Themen (separater Guide)](#10-hisqu-spezifische-git-themen-separater-guide)
 
-Wenn Sie bereits mit Git vertraut sind, empfiehlt es sich, direkt mit der [Branching-Strategie](#5-branching-strategie) zu beginnen.
+> Wenn Sie bereits mit Git vertraut sind, empfiehlt es sich, direkt mit der [Branching-Strategie](#5-branching-strategie) zu beginnen.
 
 
 ---
@@ -244,6 +243,8 @@ Das sorgt für bessere Nachvollziehbarkeit und hält den Projektkontext transpar
 
 ## **5. Branching-Strategie**
 
+### 5.1 Branching-Typen
+
 > Branches lassen sich gut wie die Äste eines Baumes vorstellen: Der Hauptzweig (``main``) bildet den stabilen Stamm, von dem sich kleinere Entwicklungsäste (``dev``, ``feature/...``, ``fix/...``) abzweigen. Jeder Branch steht für einen bestimmten Zweck. Diese Struktur hilft dabei, Änderungen sauber zu trennen, parallel zu entwickeln und jederzeit einen stabilen Hauptcode beizubehalten.
 
 | Branch-Typ      | Zweck                       | Basis    | Beispiel            |
@@ -253,10 +254,110 @@ Das sorgt für bessere Nachvollziehbarkeit und hält den Projektkontext transpar
 | `feature/...` | Neue Funktionen             | dev      | feature/data-import |
 | `fix/...`     | Fehlerbehebungen            | dev/main | fix/auth-error      |
 
+
+Wenn Sie mit einer neuen Funktion oder einer Fehlerbehebung beginnen, erstellen Sie dafür einen eigenen Branch mit einem passenden Namen. So bleiben Ihre Änderungen klar vom restlichen Entwicklungsstand getrennt.
+
+Einen neuen Branch legen Sie mit folgendem Befehl an (Die Flag ``-c`` gibt an, dass ein neuer Branch erstellt wird):
+````
+git switch -c feature/name-der-funktion
+````
+
+bzw. für Fehlerbehebungen:
+````
+git switch -c fix/kurze-fehlerbeschreibung
+````
+
+Der neue Branch basiert immer auf dem Branch, auf dem Sie sich aktuell befinden (in der Regel auf dev). Stellen Sie daher sicher, dass Sie sich zuvor auf dem **richtigen Ausgangs-Branch** befinden.
+
+### 5.2 Branch-Verhalten
+
 **Workflow:**
 `feature` → Pull Request → `dev` → Merge → (Tests) → Merge nach `main` für Release.
 
 > *Wenn Sie an einem neuen Feature oder Bugfix arbeiten, beginnen Sie in einem eigenen Branch, wie etwa ``feature/...`` oder ``fix/....`` Dort können Sie Änderungen entwickeln und testen, ohne den aktuellen Entwicklungsstand anderer zu beeinflussen. Sobald Ihre Arbeit abgeschlossen und erfolgreich getestet ist, erstellen Sie einen Pull Request in den dev-Branch. In diesem Branch werden alle laufenden Entwicklungen zusammengeführt und überprüft. Nach erfolgreichem Review und bestandenen Tests wird Ihr Code in dev gemergt. Wenn der Entwicklungsstand stabil und freigegeben ist, erfolgt anschließend der Merge von dev nach main – dieser Branch stellt den offiziellen Release-Stand dar.*
+
+**Wie sollten die Branches nicht aussehen? (Anti-Patterns)**
+- Zu große / langlebige Feature-Branches (3000 Zeilen), die keiner überblickt und unmöglich zu mergen sind.
+- Branches nicht aufgeräumt: `feature/foo_old`, `feature/foo2`, `foo2-rebase`, `foo2-final-final`.
+- Keine konsistenten Regeln: *Wann branchen? Wann mergen? Wann rebase?*
+
+**Wie sollten die Branches stattedessen aussehen? (Best Practices)**
+
+1. **Immer von `main` (oder `dev`) aus branchen.**
+2. **Kurze Branches: <u>max. 1-3 Tage</u>**
+   - Zu große merges (3000 Zeilen) sind unmöglich zu mergen. 
+   - Merge (unvollständige) features die `dev` nicht brechen:
+     > *branch 1 (1–2 days): add API endpoint skeleton*  
+     > *branch 2 (1 day): wire UI to mocked data*  
+     > *branch 3 (1–2 days): hook up real data + validation*
+3. **Schütze `dev` und `main`:**
+   - Nur über Pull Requests mergen.
+   - Mindestens 1 Reviewer erforderlich.
+   - Automatisierte Tests (CI) müssen bestehen.
+4. Das Vernwenden von **Feature Toogles**.
+
+**Feature Toogles / Flags:**
+*Die hier angegebenen Informationen folgenden [martinfowler.com](https://martinfowler.com/articles/feature-toggles.html). Für eine ausführliche Einführung in das Thema, oder eine Kategorisierung der Toogles checken Sie gerne den Artikel aus. Nachfolgend werden die Kerngedanken angeführt:*
+
+Feature Toogles (oder auch Feature Flags) sind eine Programmiertechnik, die es ermöglicht Code höchstdynamisch zur Laufzeit entscheiden zulassen, welche Version vom Programm selbst genutzt werden soll. 
+
+Das **Grundprinzip** lässt sich anhand des folgenden *hard coded* Programms erklären: Für jede Version des Code würde in einem eigen Branch der Code folgendermaßen aussehen. 
+```JavaScript
+function reticulateSplines(){
+    // current implementation lives here
+  }
+```
+Es wäre also jedes Teammitglied von dem Fortschritt des anderen abhängig. Anderwaltig könnten Merge-Konflikt folgen. Hierzu bestimmt nun die Variable ``useNewAlgorithm``, ob der modifizierte Code bereits verwendet werden soll. So können etwa Änderungen an dem neuem Algorithmus vorgenommen werden, ohne das es den Durchlauf des Programmes beeinflusst:
+```JavaScript
+  function reticulateSplines(){
+    var useNewAlgorithm = false;
+    // useNewAlgorithm = true; // UNCOMMENT IF YOU ARE WORKING ON THE NEW SR ALGORITHM
+  
+    if( useNewAlgorithm ){
+      return enhancedSplineReticulation();
+    }else{
+      return oldFashionedSplineReticulation();
+    }
+  }
+  
+  function oldFashionedSplineReticulation(){
+    // current implementation lives here
+  }
+  
+  function enhancedSplineReticulation(){
+    // TODO: implement better SR algorithm
+  }
+```
+
+*Hard coded* ist die Technik eingeschränkt mächtig. Sinnvoll ist es daher, die Technik etwa über **Parametrisierung** zu dynamisieren. 
+ ```JavaScript
+ // Examapel für ein parametrisiertes Feature-Ausrollen
+function example(isEnabled){
+  isEnabled ? oldImplementation() : newImplementation();
+}
+function oldImplementation(){ ... }
+function newImplementation(){ ... }
+ ```
+Mit Parametern sind also nun mehrere Versionen ausrollbar. Schlanker und Eleganter hingegen ist es, beim Aufruf des Programmes **Flags** zu setzen und diese bei dem Programmdurchlauf auszulesen und auszuwerten:
+```JavaScript
+//Annahme: example.js soll mit Node.js ausgeführt werden: node example.js --old
+//dann wird hier geprüft, ob die Flag gesetzt wurde (wenn alt, dann true, sonst false)
+const isEnabeld = process.argv.includes('--old');
+function run(){
+  if (isEnabeld) {
+    oldImplementation();
+  } else {
+    newImplementation();
+  }
+}
+run();
+```
+Weitere Möglichkeiten, die Programmentscheidung zur Laufzeit umzuschalten, könnten sein:
+- eine Datendatei (z.B.: ``.dat``-, ``.ini``-, ... Dateien)
+- über eine existierende Datenbank die Versionierung zu steuern
+- in einem Cluster Knotenpunkte für den Datenfluss Entscheidungen treffen lassen
+- Überschreiben von Konfigurationen (z.B.: auf wenn auf mehreren Layern gearbeitet wird)
+  
 
 ---
 
@@ -278,9 +379,9 @@ Das sorgt für bessere Nachvollziehbarkeit und hält den Projektkontext transpar
 
 ### 6.2 Entwicklungsumgebung
 
-1. [Virtuelle Umgebung]()<!-- set referenz later when theres a specific entry at the wikie->
-2. [Dependencies installieren]()<!-- set referenz later when theres a specific entry at the wikie->
-3. [`.env` einrichten]()<!-- set referenz later when theres a specific entry at the wikie->
+1. [Virtuelle Umgebung (.venv)](https://docs.python.org/3/library/venv.html)
+2. [Dependencies installieren](https://github.com/HisQu/.github/wiki/GUIDE-Best-Coding-Practices#pythonprojekt-standards)
+3. [`.env` einrichten](https://github.com/HisQu/.github/wiki/GUIDE-Best-Coding-Practices#git-repositories)
 
 ### 6.3 Commit-Konventionen
 
@@ -295,10 +396,22 @@ test: add unit tests for parser
 
 ## **7. .gitignore benutzen**
 
-> Die Datei ``.gitignore`` legt fest, welche Dateien Git nicht versionieren soll. Sie verhindert, dass unnötige oder sensible Daten in das Repository gelangen – etwa kompilierte Dateien, temporäre Logs oder private Konfigurationsdaten. Gerade bei sensiblen Informationen wie API-Schlüsseln oder Zugangsdaten in einer .env-Datei ist Vorsicht geboten: Werden solche Dateien versehentlich hochgeladen, können sie über Commit-Hashes oder den Git-Verlauf rekonstruiert und missbräuchlich verwendet werden. Ebenso schützen Sie Ihr Repository davor, mit großen oder automatisch generierten Dateien (z. B. aus Build- oder Cache-Verzeichnissen) „zugemüllt“ zu werden, die keinen Mehrwert für die Versionskontrolle haben.
+> Die Datei ``.gitignore`` legt fest, welche Dateien Git nicht versionieren soll. Sie verhindert, dass unnötige oder sensible Daten in das Repository gelangen, etwa kompilierte Dateien, temporäre Logs oder private Konfigurationsdaten. Gerade bei sensiblen Informationen wie API-Schlüsseln oder Zugangsdaten in einer .env-Datei ist Vorsicht geboten: Werden solche Dateien versehentlich hochgeladen, können sie über Commit-Hashes oder den Git-Verlauf rekonstruiert und missbräuchlich verwendet werden. Ebenso schützen Sie Ihr Repository davor, mit großen oder automatisch generierten Dateien (z. B. aus Build- oder Cache-Verzeichnissen) „zugemüllt“ zu werden, die keinen Mehrwert für die Versionskontrolle haben.
 
-### Beispiel
+Für weiterführende Informationen prüfen Sie die [offizielle Dokumentation](https://docs.github.com/de/get-started/git-basics/ignoring-files).
 
+**Syntax:**
+|Ausdruck|Bedeutung|
+|-|-|
+|``*``|alles in dem Ordner wird ignoriert|
+|``*.class``| Alle ``.class``-Dateien in dem Ordner werden ignoriert. Selbes Prinzip gilt fül alle möglichen Dateiendungen|
+|``ordnername/``| Der gesamte Order ``ordnername`` wird ignoriert|
+|``ordnername/*``| Alle Dateien im Ordner ``ordnername`` werden irgnoriert|
+|``~$*``| Beispel für **temporäre Dateitypen**: Word etwa erzeugt temporäre Dateien der Form ``~$[Dateiname].docx``. Der Ausdruck verhindert also in einem etwaigem Repo, dass temporäre Word Dateien committed werden. Selbiges ist sinnvoll für weitere temporäre OS-Dateien, oder kompilierte Dateiformate|
+
+> WICHTIG: Git wendet das Ignorieren auch rekursiv auf Unterordner an. 
+
+**Beispiel:**
 ```bash
 .env
 __pycache__/
@@ -308,17 +421,33 @@ build/
 *.log
 ```
 
-### Beste Praxis
+**Flut an unnötigen Dateien:**
+Bedenken Sie, dass nicht nur Sie als Benutzer des Gerätes Dateien anlegen. Auch das Betriebssystem (OS), oder die von ihnen benutztne Programme (egal ob Word, oder ihre IDE) legen automatisiert Dateien an. Je nach Komplexität fallen dabei pro Betriebssystem, oder benutzter Software eine Vielzahl an verschiedenen Dateien an. Wenn Sie dabei im Laufe des Prozesses die ``.gitignore`` erweitern, kann es passieren, dass Sie dabei erstellte Software vergessen einzutragen. 
+Nutzen Sie daher von Repo-Erstellung an das [Template-Repositorium](https://github.com/HisQu/template-repository). Darin enthalten sind die gängigsten OS-abhängigen versteckten Dateiformate, IDE-spezifische Konfigurationsordner, sowie die gängigsten Temporär- und Postkompilationsdateiformate. 
+
+**Beste Praxis:**
 
 - `.gitignore` **immer** gleich beim Start des Projekts anlegen.
 - Vor jedem Commit prüfen: `git status` zeigt dir, was ignoriert oder getrackt wird.
 - Bei Änderungen: `.gitignore` aktualisieren und committen.
 
+> Nutzen Sie das [Template-Repositorium](https://github.com/HisQu/template-repository). Darin enthalten ist automatisch die ``.gitignore``. Wenn Sie manuell die Datei manuell nutzen möchten, dann klicken Sie [hier](https://github.com/HisQu/template-repository/blob/main/.gitignore). 
+
+**Trick:**
+
+Gerade wenn Sie zu Beginn eines neuen Repositoriums unentschlossen sind, welche Dateien bei einem commit veröffentlicht werden sollen, empflicht es sich, erst einmal alle Dateien in dem Projektroot, oder einem Unterordner (z.B. einem Ordner mit Daten, oder kompilierten Dateien) zu ignorieren. 
+Legen Sie dazu eine Datei ``.gitignore`` in dem Projekt-root-Verzeichnis, oder dem gewünschten Unterordner an und fügen folgenden Inhalt ein:
+```bash
+*
+```
+
+
+
 ---
 
 ## **8. Template Repositories**
 
-> Ein Template Repository dient als vorgefertigte Projektvorlage, die eine konsistente Struktur und bewährte Standards für neue Repositories bereitstellt. Dadurch sparen Sie Zeit beim Setup, vermeiden wiederkehrende Fehler und stellen sicher, dass alle Projekte auf derselben technischen Basis aufbauen. Templates enthalten häufig bereits eine sinnvolle Ordnerstruktur, eine passende .gitignore, vorkonfigurierte Linter- und CI-Workflows sowie Vorlagen für Dateien wie ``README``, ``LICENSE`` oder ``.env``. So müssen Sie nicht bei jedem neuen Projekt bei null beginnen, sondern können direkt mit der eigentlichen Entwicklung starten – einheitlich, effizient und fehlerresistent.
+> Ein Template Repository dient als vorgefertigte Projektvorlage, die eine konsistente Struktur und bewährte Standards für neue Repositories bereitstellt. Dadurch sparen Sie Zeit beim Setup, vermeiden wiederkehrende Fehler und stellen sicher, dass alle Projekte auf derselben technischen Basis aufbauen. Templates enthalten häufig bereits eine sinnvolle Ordnerstruktur, eine passende .gitignore, vorkonfigurierte Linter- und [CI-Workflows](GUIDE-ContinuousIntegration.md) sowie Vorlagen für Dateien wie ``README``, ``LICENSE`` oder ``.env``. So müssen Sie nicht bei jedem neuen Projekt bei null beginnen, sondern können direkt mit der eigentlichen Entwicklung starten – einheitlich, effizient und fehlerresistent.
 
 ### 8.1 Verwendung
 
@@ -336,83 +465,10 @@ build/
 
 ---
 
-## **9. GitHub Actions (Grundlagen)**
-
-1.  **Verzeichnis:** Workflows sind YAML-Dateien im Verzeichnis `.github/workflows/` deines Repositories.
-2.  **Struktur einer Workflow-Datei (`*.yml`):** Ein einfacher Workflow könnte so aussehen:
-
-    ```yaml
-    name: Beispiel Workflow
-    on: [push] # Auslöser, z.B. bei jedem Push
-    jobs:
-      build:
-        runs-on: ubuntu-latest
-        steps:
-          - name: Code auschecken
-            uses: actions/checkout@v4
-          - name: Hallo Welt ausgeben
-            run: echo "Hallo Welt!"
-    ```
-
-    * `name:` Der Name des Workflows.
-    * `on:` Das Ereignis (Trigger).
-    * `jobs:` Enthält einen oder mehrere Jobs.
-    * `jobs.<job_id>.runs-on:` Definiert den Runner (Betriebssystem).
-    * `jobs.<job_id>.steps:` Liste von Schritten.
-        * `uses:` Nutzt fertige Marketplace Actions.
-        * `run:` Führt Shell-Befehle aus.
-
-### 9.2 Initialer Sync im NEUEN Repository (Labels)
-
-Nachdem ein *neues* Repo aus dem Template erstellt wurde, müssen die Labels *einmalig manuell* synchronisiert werden:
-
-1.  Gehe zum **neu erstellten** Repository.
-2.  Gehe zum Tab "Actions".
-3.  Wähle den Workflow "Sync Labels from Template (Script)" (oder ähnlich benannt). Dieser Workflow wurde aus dem Template mitkopiert.
-4.  Klicke auf "Run workflow".
-5.  Gib bei `template_repo` den Namen des Template-Repositories ein: `HisQu/template-repository`.
-6.  Klicke auf "Run workflow".
-    * *Dieser Workflow nutzt das Standard `GITHUB_TOKEN` des neuen Repos und benötigt keine spezielle Konfiguration.*
-
-### 9.3 Sync zu BESTEHENDEN Repositories (Labels & Issue Templates)
-
-Um Labels und Issue Templates auf *bereits existierende* Repositories anzuwenden oder diese nachträglich zu aktualisieren:
-
-1.  **Workflow:** Nutze den Workflow `Sync Settings to Existing Repos`. **WICHTIG:** Dieser Workflow wird **im Template-Repository** (`HisQu/template-repository`) ausgeführt, nicht in den Ziel-Repos!
-2.  **Trigger:** Gehe zum Actions-Tab des **Template-Repositories** (`HisQu/template-repository`), wähle den Workflow "Sync Settings to Existing Repos" aus und klicke auf "Run workflow".
-3.  **Inputs:**
-    * `target_repos`: Gib eine **komma-separierte Liste** der Ziel-Repos an (Format: `HisQu/repo1,HisQu/repo2`).
-    * `template_repo`: Sollte standardmäßig `HisQu/template-repository` sein.
-    * `prune_labels`: `true`, um Labels in Ziel-Repos zu löschen, die nicht im Template sind. Standard: `false`.
-    * `force_update_issue_templates`: `true`, um existierende Issue Templates im Ziel-Repo zu überschreiben. Standard: `false`.
-4.  **Benötigt PAT:** Dieser Workflow braucht ein **Personal Access Token (PAT)** mit erweiterten Rechten, da er von *einem* Repo auf *viele andere* zugreift.
-
-### 9.4 Personal Access Token (PAT) für Sync erstellen
-
-Das `Sync Settings to Existing Repos`-Workflow benötigt ein Token mit Rechten für das Template-Repo und alle Ziel-Repos.
-
-**Empfehlung: Fine-grained PAT erstellen:**
-
-1.  **Ort:** Persönliche GitHub Settings > Developer settings > Personal access tokens > Fine-grained tokens.
-2.  **Details:** Klicke "Generate new token", gib Name (z.B. `HisQu Repo Sync Token`) & Ablaufdatum (z.B. 90 Tage) an.
-3.  **Resource owner:** Wähle die Organisation **`HisQu`** aus.
-4.  **Repository access:** Wähle "Only select repositories" -> Füge Template-Repo (`HisQu/template-repository`) + **alle relevanten Ziel-Repos** hinzu. (Muss bei neuen Ziel-Repos ggf. erweitert werden!)
-5.  **Permissions:** Repository permissions -> `Contents: Read & write`, `Issues: Read & write`.
-6.  **Generieren & Kopieren:** Token generieren und **sofort kopieren**.
-7.  **Genehmigung (WICHTIG):** Ein `HisQu` **Org Owner muss das Token genehmigen** (Org Settings > Personal access tokens > Pending requests).
-8.  **Als Secret speichern:** Genehmigtes Token als **Organization Secret** (z.B. `ORG_SYNC_PAT`) speichern (Org Settings > Security > Secrets and variables > Actions) und dem Template-Repo Zugriff darauf geben.
-
-**Sicherheitshinweis:** Erstelle Tokens immer mit den minimal nötigen Rechten. Das Token läuft ab (z.B. 90 Tage) und muss dann neu erstellt/aktualisiert werden.
-
-### 9.5 Wichtige Konzepte (Kurz)
-
-* **Secrets:** Sicheres Speichern von sensiblen Daten (wie PATs) über `secrets.SECRET_NAME` im Workflow.
-* **Permissions:** Der `permissions:` Block in Workflows definiert die Rechte des Standard `GITHUB_TOKEN`.
-* **Marketplace Actions:** Fertige Actions (`uses: org/repo@version`) für Standardaufgaben nutzen (z.B. `actions/checkout`, `actions/github-script`).
 
 ---
 
-## **10. Fehlerbehebung (Troubleshooting)**
+## **9. Fehlerbehebung (Troubleshooting)**
 
 **Warum überhaupt zurücksetzen?**
 
@@ -432,7 +488,7 @@ Das `Sync Settings to Existing Repos`-Workflow benötigt ein Token mit Rechten f
 - **Nur einzelne Dateien defekt** → ``git restore --source=<hash> -- <file>``
 - **Panik** → ``git reflog ansehen``
 
-### 10.1 Branch auf Remote-Zustand zurücksetzen
+### 9.1 Branch auf Remote-Zustand zurücksetzen
 
 Hierbei wird der Fortschritt im Branch verworfen und auf den Remotestand zurückgesetzt.
 
@@ -441,23 +497,23 @@ git fetch origin
 git reset --hard origin/<branch>
 ```
 
-> *Setzt den lokalen ``<branch>`` exakt auf den Zustand von ``origin/<branch>`` zurück.*
+> *Setzt den lokalen ``<branch>`` exakt auf den Zustand von ``origin/<branch>`` zurück. Damit 
 
-### 10.2 Vorherigen Commit ansehen
+### 9.2 Vorherigen Commit ansehen
+
+> Oft findet sich noch die ``git checkout <commit-hash>`` Operation. Empfehlenswert ist allerdings, ``git switch`` zu verwenden.   
 
 ```
-git checkout <commit-hash>
-# oder moderner:
-# git switch --detach <commit-hash>
+# auf einen Arbeitsstand mittels Hash-Wert zu wechseln:
+git switch --detach <commit-hash>
 
-# zurück zum Arbeitsbranch:
-git checkout <branch>
-# oder: git switch <branch>
+# zurück zu einem Branch:
+git switch <branch>
 ```
 
-> *Ermöglicht eine read-only-Sicht auf einen alten Stand, um zu prüfen, ob das der „gute“ Zustand ist.*
+In der [offiziellen Dokumentation](https://git-scm.com/docs/git-switch) finden sich weiterführende Informationen.
 
-### 10.3 Branch hart auf alten Commit zurücksetzen
+### 9.3 Branch hart auf alten Commit zurücksetzen
 
 1. Backup-Branch anlegen
 
@@ -475,7 +531,7 @@ git push --force origin <branch>   # nur nach Absprache in Team-Branches!
 
 > *Setzt den Branch auf ``<commit-hash>`` zurück. Mit ``--force`` überschreibst du den Remote-Verlauf. Dies sollte mit dem Team zuvor abgesprochen werden.*
 
-### 10.4 Änderungen rückgängig machen, ohne Historie umzuschreiben
+### 9.4 Änderungen rückgängig machen, ohne Historie umzuschreiben
 
 ```
 git revert <commit-hash>
@@ -485,7 +541,7 @@ git revert <hash1> <hash2> <hash3>
 
 > *Erzeugt einen neuen Commit, der die Änderungen rückgängig macht. Sicher für ``main/dev``.*
 
-### 10.5 Einzelne Dateien aus früherem Commit wiederherstellen
+### 9.5 Einzelne Dateien aus früherem Commit wiederherstellen
 
 ```
 # Datei wie in <commit-hash> wiederherstellen:
@@ -499,7 +555,7 @@ git commit -m "revert(file): restore path/to/file from <commit-hash>"
 
 > *Praktisch, wenn nur 1–2 Dateien „kaputt“ sind, nicht der ganze Branch.*
 
-### 10.6 Alle verschlimmbessert? Dann ein Rollback zu einem früheren Hash
+### 9.6 Alle verschlimmbessert? Dann ein Rollback zu einem früheren Hash
 
 ```
 git reflog
@@ -509,7 +565,7 @@ git reset --hard <reflog-hash>
 
 ---
 
-## **11. HisQu-spezifische Git-Themen (separater Guide)**
+## **10. HisQu-spezifische Git-Themen (separater Guide)**
 
 HisQu-spezifische Git-Themen sind in einem eigenen Guide beschrieben:  
 [HisQu-Spezifischer-GitGuide](GUIDE-GitHisQuSpecific)
@@ -526,3 +582,4 @@ HisQu-spezifische Git-Themen sind in einem eigenen Guide beschrieben:
        **Fedora:** sudo dnf install git -y
        **Arch/ Manjaro:** sudo pacman -S git
        **openSUSE:** sudo zypper install git
+
