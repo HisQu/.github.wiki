@@ -28,11 +28,9 @@ Syntax: [[Link Text | Target Page#Section]]
 ### [[Quickstart-Guide | GUIDE‐Quickstart]]
 
 ### Github:
-#### [[Grundlagen | GUIDE-Git]]
-
-#### [[Projektmanagement | GUIDE-GitHisQuSpecific]]
-
-#### [[Actions & CI | GUIDE-ContinuousIntegration]]
+* [[Grundlagen | GUIDE-Git]]
+* [[Projektmanagement | GUIDE-GitHisQuSpecific]]
+* [[Actions & CI | GUIDE-ContinuousIntegration]]
 
 
 
