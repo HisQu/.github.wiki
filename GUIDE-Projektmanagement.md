@@ -1,4 +1,4 @@
-*Letztes Update: 30. Januar 2026*
+*Letztes Update: 04. Februar 2026*
 
 ## Überblick
 
@@ -115,3 +115,4 @@ Nutze die Filterleiste oben im Projektboard (`Filter by keyword or field`), um g
 [Zurück zur Wiki-Startseite](https://github.com/HisQu/.github/wiki)<br />
 [Zurück zur HisQu-Landing-Page](https://github.com/HisQu)<br />
 [zur HisQu-Webseite](https://www.hisqu.de/)<br />
+
