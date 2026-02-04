@@ -29,7 +29,7 @@ Syntax: [[Link Text | Target Page#Section]]
 
 ### Github:
 * [[Grundlagen | GUIDE-Git]]
-* [[Projektmanagement | GUIDE-GitHisQuSpecific]]
+* [[Projektmanagement | GUIDE Projektmanagement]]
 * [[Actions & CI | GUIDE-ContinuousIntegration]]
 
 
