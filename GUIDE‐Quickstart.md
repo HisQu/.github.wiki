@@ -293,9 +293,3 @@ Damit der Quickstart nicht „magisch“ wirkt, sondern mithilfe dieses Wiki-Ein
 - Starte die Anwendung bevorzugt als Modul (``python -m myproject``) statt ``python src/myproject/main.py``.
 </details>
 
----
-
-<br /><br />
-[Zurück zur Wiki-Startseite](https://github.com/HisQu/.github/wiki)<br />
-[Zurück zur HisQu-Landing-Page](https://github.com/HisQu)<br />
-[zur HisQu-Webseite](https://www.hisqu.de/)<br />
