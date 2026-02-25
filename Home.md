@@ -56,5 +56,3 @@ Vorlagen zur schnellen und konsistenten Erstellung neuer Inhalte.
 Nachschlagewerk mit wichtigen Kontakten und Ressourcen.
 
 [[Contacts | REF Contacts]]
-
----
