@@ -570,12 +570,6 @@ git reset --hard <reflog-hash>
 HisQu-spezifische Git-Themen sind in einem eigenen Guide beschrieben:  
 [HisQu-Spezifischer-GitGuide](GUIDE-GitHisQuSpecific)
 
----
-<br /><br />
-[Zurück zur Wiki-Startseite](https://github.com/HisQu/.github/wiki)<br />
-[Zurück zur HisQu-Landing-Page](https://github.com/HisQu)<br />
-[zur HisQu-Webseite](https://www.hisqu.de/)<br />
-
 
 [^1]: Der Befehl kann sich je nach **Distribution** unterscheiden. Nachfolgend die Git-Installationsbefehle für die gängisten Distributionen: 
        **Ubuntu / Debian / Linux Mint:** sudo apt install git -y
