@@ -88,9 +88,3 @@ Das `Sync Settings to Existing Repos`-Workflow benötigt ein Token mit Rechten f
 * **Secrets:** Sicheres Speichern von sensiblen Daten (wie PATs) über `secrets.SECRET_NAME` im Workflow.
 * **Permissions:** Der `permissions:` Block in Workflows definiert die Rechte des Standard `GITHUB_TOKEN`.
 * **Marketplace Actions:** Fertige Actions (`uses: org/repo@version`) für Standardaufgaben nutzen (z.B. `actions/checkout`, `actions/github-script`).
-
----
-<br /><br />
-[Zurück zur Wiki-Startseite](https://github.com/HisQu/.github/wiki)<br />
-[Zurück zur HisQu-Landing-Page](https://github.com/HisQu)<br />
-[zur HisQu-Webseite](https://www.hisqu.de/)<br />
