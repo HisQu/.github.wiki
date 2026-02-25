@@ -110,9 +110,4 @@ Nutze die Filterleiste oben im Projektboard (`Filter by keyword or field`), um g
 
 **Gespeicherte Ansichten:** Häufig genutzte Filterkombinationen können als eigene Ansicht (neuer Tab im Projekt) gespeichert werden.
 
----
-<br /><br />
-[Zurück zur Wiki-Startseite](https://github.com/HisQu/.github/wiki)<br />
-[Zurück zur HisQu-Landing-Page](https://github.com/HisQu)<br />
-[zur HisQu-Webseite](https://www.hisqu.de/)<br />
 
