@@ -17,4 +17,3 @@ Im Projekt HisQu nutzen wir eine gemeinsame Zotero-Bibliothek zur Verwaltung der
 Gilt nur für die studentischen und wissenschaftlichen Assistenzen in Jena. Bitte füllt den  Stundenzettel (https://cloud.uni-jena.de/s/bKMASXxCQ9xB8ZT) regelmäßig aus und schickt ihn monatlich an Ramona Steinhauer (ramona.steinhauer@uni-jena.de), wenn ihr bei Robert Gramsch-Stehfest arbeitet, oder an Cornelia Müsse (cornelia.muesse@uni-jena.de), wenn ihr bei Clemens Beckstein beschäftigt seid. Bitte setzt immer Clemens Beck (clemens.beck@uni-jena.de) ins CC, wenn ihr die Stundenzettel verschickt.
 
 
-[Zurück zu Übersicht](https://github.com/HisQu)
