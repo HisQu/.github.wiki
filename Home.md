@@ -15,14 +15,9 @@ Die Guides vermitteln grundlegende Prinzipien, technische Standards und empfohle
 
 [[Best Coding Practices | GUIDE Best Coding Practices]] - Best Practices für sauberen, wartbaren und skalierbaren Code.
 - [[Pythonprojekt Standards | GUIDE Best Coding Practices#Pythonprojekt Standards]] - Richtlinien zur Struktur, Benennung und Organisation von Pythonprojekten.
-
 - [[Empfohlene Tools | GUIDE Best Coding Practices#Empfohlene Tools]] - Tools zur Verbesserung von Produktivität, Codequalität und Zusammenarbeit.
-
 [[Data Infrastructure | GUIDE Data Infrastructure]] - Überblick über Datenarchitektur, Speicherlösungen und Datenflüsse im Projekt.
-
-
-
-- [[Quickstart-Guide | GUIDE‐Quickstart]] - Schnelleinstieg für neue Teammitglieder: Setup, erste Schritte und Arbeitsumgebung.
+[[Quickstart-Guide | GUIDE‐Quickstart]] - Schnelleinstieg für neue Teammitglieder: Setup, erste Schritte und Arbeitsumgebung.
 
 **GitHub:**
 - [[Grundlagen | GUIDE Grundlagen Git]] - Git-Workflow, Branching-Strategien und Commit-Konventionen.
@@ -34,14 +29,12 @@ Die Guides vermitteln grundlegende Prinzipien, technische Standards und empfohle
 
 ## 2. SOPs
 Standard Operating Procedures (SOPs) beschreiben konkrete Arbeitsabläufe.
-
 [[SOP Onboarding]] - Schritt-für-Schritt-Prozess für neue Teammitglieder.
 
 --- 
 
 ## 3. Templates
 Vorlagen zur schnellen und konsistenten Erstellung neuer Inhalte.
-
 [[TEMPLATE PyProject]] – Strukturvorlage für Pythonprojekte  
 [[TEMPLATE SOPs]] – Vorlage für neue SOP-Dokumente  
 [[TEMPLATE Wiki Page]] – Standardstruktur für Wiki-Seiten  
@@ -50,7 +43,6 @@ Vorlagen zur schnellen und konsistenten Erstellung neuer Inhalte.
 
 ## 4. References
 Nachschlagewerk mit wichtigen Kontakten und Ressourcen.
-
 [[Contacts | REF Contacts]]
 
 ---
