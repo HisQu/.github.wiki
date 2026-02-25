@@ -37,11 +37,3 @@ Für die kollaborative Datenablage nutzen wir die Cloud der Friedrich-Schiller-U
 
 - **[Workshops](https://cloud.uni-jena.de/s/sYSNEqfiRP99H8Q)**  
   Materialien zu projektinternen Workshops: Tagesordnungen, Präsentationen, Abrechnungen etc.
-
-
-
----
-<br /><br />
-[Zurück zur Wiki-Startseite](https://github.com/HisQu/.github/wiki)<br />
-[Zurück zur HisQu-Landing-Page](https://github.com/HisQu)<br />
-[zur HisQu-Webseite](https://www.hisqu.de/)<br />
