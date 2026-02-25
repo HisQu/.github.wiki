@@ -137,9 +137,3 @@ mytool = "your_package.cli:main"
 | Paket nicht gefunden | `where = ["src"]` in `[tool.setuptools.packages.find]` prüfen |
 | Import funktioniert nicht | `from your_package import ...` statt `from . import ...` |
 | Git Submodule SSH-Fehler | SSH-Key für GitHub konfigurieren oder HTTPS verwenden |
-
----
-
-**Siehe auch:**  
-- [[Best Coding Practices | GUIDE Best Coding Practices#Pythonprojekt Standards]] für Details
-- [[GitHub Guide | GUIDE-Git#2-submodules]] für Git Submodules
