@@ -17,7 +17,7 @@ Syntax: [[Link Text | Target Page#Section]]
 [[Home]]
 
 
-# 0. Guides
+# 1. Guides
 <!--- Best-Coding-Practices.md --->
 ### [[Best Coding Practices | GUIDE Best Coding Practices]]  
 * [[Pythonprojekt Standards | GUIDE Best Coding Practices#Pythonprojekt Standards]]  
@@ -36,15 +36,15 @@ Syntax: [[Link Text | Target Page#Section]]
 
 
 
-# 1. SOPs
+# 2. SOPs
 - [[SOP Onboarding]]
 
-# 2. Templates
+# 3. Templates
 - [[TEMPLATE PyProject]]
 - [[TEMPLATE SOPs]]
 - [[TEMPLATE Wiki Page]]
 
-# 3. References
+# 4. References
 - [[Contacts | REF Contacts]]
 
 
