@@ -1,5 +1,3 @@
-[[Home]]
-
 # Willkommen im Projekt-Wiki
 
 Dieses Wiki dient als zentrale Wissensbasis für unser Team.  
