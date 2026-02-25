@@ -952,11 +952,3 @@ Eine gute Projektstruktur endet nicht bei der technischen Organisation des Repos
 - **Effizienz durch Klarheit**: Mit diesen Hilfsdateien muss niemand lange suchen oder ausprobieren – alle wichtigen Informationen zum Start und zur Mitarbeit stehen an einer zentralen Stelle zur Verfügung. Das steigert nicht nur die Motivation neuer Mitwirkender, sondern senkt auch den Supportaufwand für erfahrene Teammitglieder.  
 
 </details>
-
-
-
-
-<br /><br />
-[Zurück zur Wiki-Startseite](https://github.com/HisQu/.github/wiki)<br />
-[Zurück zur HisQu-Landing-Page](https://github.com/HisQu)<br />
-[zur HisQu-Webseite](https://www.hisqu.de/)<br />
