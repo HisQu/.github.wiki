@@ -32,6 +32,9 @@ Syntax: [[Link Text | Target Page#Section]]
 * [[Projektmanagement | GUIDE Projektmanagement]]
 * [[Actions & CI | GUIDE GitHub Actions and Continuous‐Integration]]
 
+### Fuseki:
+* [[Benutzer | GUIDE FUSEKI USER]]
+* [[Betrieb | GUIDE FUSEKI RUNNING]]
 
 
 
