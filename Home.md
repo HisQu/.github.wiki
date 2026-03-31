@@ -27,6 +27,12 @@ Die Guides vermitteln grundlegende Prinzipien, technische Standards und empfohle
 
 - [[Actions & CI | GUIDE GitHub Actions and Continuous‐Integration]] - Automatisierung, Tests und Continuous Integration.
 
+** Fuseki **
+
+Fuseki stellt eine Weboberfläche zur Abfrage der im Projekt verwendeten Ontologie bereit. Der Dienst ermöglicht es, RDF-Daten über SPARQL zu durchsuchen und auszuwerten.
+- [Zugriff & Nutzung](GUIDE FUSEKI USER) – Einstieg für Projektpartner und Fachanwender: Zugriff, Oberfläche und einfache Abfragen.
+- [Betrieb & Wartung](GUIDE FUSEKI RUNNING) – Technische Dokumentation für Entwickler: Serverzugriff, Updates und Containerbetrieb.
+
 
 --- 
 
