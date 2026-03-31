@@ -11,14 +11,14 @@ Nutze die **Guides** für Orientierung und Best Practices, die **SOPs** für kon
 
 Die Guides vermitteln grundlegende Prinzipien, technische Standards und empfohlene Vorgehensweisen.
 
-[[Best Coding Practices | GUIDE Best Coding Practices]] - Best Practices für sauberen, wartbaren und skalierbaren Code.
-- [[Pythonprojekt Standards | GUIDE Best Coding Practices#Pythonprojekt Standards]] - Richtlinien zur Struktur, Benennung und Organisation von Pythonprojekten.
+- [[Best Coding Practices | GUIDE Best Coding Practices]] - Best Practices für sauberen, wartbaren und skalierbaren Code.
+    - [[Pythonprojekt Standards | GUIDE Best Coding Practices#Pythonprojekt Standards]] - Richtlinien zur Struktur, Benennung und Organisation von Pythonprojekten.
 
-- [[Empfohlene Tools | GUIDE Best Coding Practices#Empfohlene Tools]] - Tools zur Verbesserung von Produktivität, Codequalität und Zusammenarbeit.
+    - [[Empfohlene Tools | GUIDE Best Coding Practices#Empfohlene Tools]] - Tools zur Verbesserung von Produktivität, Codequalität und Zusammenarbeit.
 
-[[Data Infrastructure | GUIDE Data Infrastructure]] - Überblick über Datenarchitektur, Speicherlösungen und Datenflüsse im Projekt.
+- [[Data Infrastructure | GUIDE Data Infrastructure]] - Überblick über Datenarchitektur, Speicherlösungen und Datenflüsse im Projekt.
 
-[[Quickstart-Guide | GUIDE‐Quickstart]] - Schnelleinstieg für neue Teammitglieder: Setup, erste Schritte und Arbeitsumgebung.
+- [[Quickstart-Guide | GUIDE‐Quickstart]] - Schnelleinstieg für neue Teammitglieder: Setup, erste Schritte und Arbeitsumgebung.
 
 **GitHub:**
 - [[Grundlagen | GUIDE Grundlagen Git]] - Git-Workflow, Branching-Strategien und Commit-Konventionen.
@@ -30,8 +30,8 @@ Die Guides vermitteln grundlegende Prinzipien, technische Standards und empfohle
 **Fuseki:**
 
 Fuseki stellt eine Weboberfläche zur Abfrage der im Projekt verwendeten Ontologie bereit. Der Dienst ermöglicht es, RDF-Daten über SPARQL zu durchsuchen und auszuwerten.
-- [Zugriff & Nutzung](GUIDE FUSEKI USER) – Einstieg für Projektpartner und Fachanwender: Zugriff, Oberfläche und einfache Abfragen.
-- [Betrieb & Wartung](GUIDE FUSEKI RUNNING) – Technische Dokumentation für Entwickler: Serverzugriff, Updates und Containerbetrieb.
+- [[Zugriff & Nutzung | GUIDE FUSEKI USER]] – Einstieg für Projektpartner und Fachanwender: Zugriff, Oberfläche und einfache Abfragen.
+- [[Betrieb & Wartung | GUIDE FUSEKI RUNNING]]  – Technische Dokumentation für Entwickler: Serverzugriff, Updates und Containerbetrieb.
 
 
 --- 
