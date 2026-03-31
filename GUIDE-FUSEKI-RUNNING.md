@@ -1,6 +1,6 @@
 # Fuseki betreiben und pflegen
 
-*Letztes Update: 04. Februar 2026*
+*Letztes Update: 31. März 2026*
 
 ## Inhalt
 
