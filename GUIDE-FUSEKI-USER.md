@@ -1,6 +1,6 @@
 # Fuseki nutzen
 
-*Letztes Update: 31. Februar 2026*
+*Letztes Update: 31. März 2026*
 
 ## Inhalt
 
@@ -13,8 +13,8 @@
 7. [Typischer einfacher Nutzungsablauf](#typischer-einfacher-nutzungsablauf)
 8. [Beispiel für eine sehr einfache Nutzung](#beispiel-für-eine-sehr-einfache-nutzung)
 9. [Mögliche Fragen / Probleme](#Mögliche-Fragen)
-11. [Aktuelle Nutzungssituation](#aktuelle-nutzungssituation)
-12. [Aussicht](#Aussicht)
+10. [Aktuelle Nutzungssituation](#aktuelle-nutzungssituation)
+11. [Aussicht](#Aussicht)
 
 # Wozu dieser Guide?
 
