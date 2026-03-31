@@ -40,18 +40,18 @@ Fuseki stellt eine Weboberfläche zur Abfrage der im Projekt verwendeten Ontolog
 
 Standard Operating Procedures (SOPs) beschreiben konkrete Arbeitsabläufe.
 
-[[SOP Onboarding]] - Schritt-für-Schritt-Prozess für neue Teammitglieder.
+- [[SOP Onboarding]] - Schritt-für-Schritt-Prozess für neue Teammitglieder.
 
 --- 
 
 ## 3. Templates
 Vorlagen zur schnellen und konsistenten Erstellung neuer Inhalte.
 
-[[TEMPLATE PyProject]] – Strukturvorlage für Pythonprojekte  
+- [[TEMPLATE PyProject]] – Strukturvorlage für Pythonprojekte  
 
-[[TEMPLATE SOPs]] – Vorlage für neue SOP-Dokumente  
+- [[TEMPLATE SOPs]] – Vorlage für neue SOP-Dokumente  
 
-[[TEMPLATE Wiki Page]] – Standardstruktur für Wiki-Seiten  
+- [[TEMPLATE Wiki Page]] – Standardstruktur für Wiki-Seiten  
 
 ---
 
@@ -59,4 +59,4 @@ Vorlagen zur schnellen und konsistenten Erstellung neuer Inhalte.
 
 Nachschlagewerk mit wichtigen Kontakten und Ressourcen.
 
-[[Contacts | REF Contacts]]
+- [[Contacts | REF Contacts]]
