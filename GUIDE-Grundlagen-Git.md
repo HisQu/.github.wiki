@@ -90,6 +90,110 @@ cd <projektverzeichnis>
 
 > *Kopiert das Projekt auf deinen lokalen Rechner und wechselt in den Projektordner.*
 
+
+#### HTTPS oder SSH zum Klonen verwenden
+
+GitHub stellt für das Klonen eines Repositoriums unterschiedliche URLs bereit. Für die tägliche Arbeit sind vor allem **HTTPS** und **SSH** relevant. Die jeweilige URL finden Sie im Repositorium über ``Code`` und anschließend über den Reiter ``HTTPS`` oder ``SSH``.
+
+**Klonen über HTTPS:**
+
+```bash
+git clone https://github.com/HisQu/<repository-name>.git
+```
+
+**Klonen über SSH:**
+
+```bash
+git clone git@github.com:HisQu/<repository-name>.git
+```
+
+> [!IMPORTANT]
+> **Empfehlung für HisQu:** Verwenden Sie zum regelmäßigen Arbeiten mit den Repositorien nach Möglichkeit **SSH**. Nach der einmaligen Einrichtung authentifiziert sich Ihr Rechner über einen SSH-Schlüssel. Dadurch müssen bei späteren Git-Operationen wie ``git pull`` oder ``git push`` nicht jedes Mal GitHub-Benutzername und Personal Access Token angegeben werden. Wird der SSH-Schlüssel zusätzlich mit einer Passphrase geschützt, kann der ``ssh-agent`` diese für die laufende Sitzung verwalten.
+
+##### SSH-Zugang einmalig einrichten
+
+**1. Prüfen, ob bereits ein SSH-Schlüssel vorhanden ist**
+
+Öffnen Sie ein Terminal (unter Windows beispielsweise ``Git Bash``) und prüfen Sie den Ordner ``~/.ssh``:
+
+```bash
+ls -al ~/.ssh
+```
+
+Ist bereits beispielsweise eine Datei ``id_ed25519.pub`` vorhanden, existiert auf dem Gerät bereits ein öffentlicher SSH-Schlüssel. In diesem Fall kann dieser verwendet werden, sofern er noch für GitHub genutzt werden soll. Andernfalls erzeugen Sie einen neuen Schlüssel.
+
+**2. Neuen SSH-Schlüssel erzeugen**
+
+```bash
+ssh-keygen -t ed25519 -C "<ihre-github-emailadresse>"
+```
+
+Bestätigen Sie den vorgeschlagenen Speicherort in der Regel mit ``Enter``. Optional können Sie den Schlüssel zusätzlich mit einer Passphrase schützen.
+
+Dabei werden standardmäßig zwei Dateien im Ordner ``~/.ssh`` angelegt:
+
+- ``id_ed25519`` → **privater Schlüssel**
+- ``id_ed25519.pub`` → **öffentlicher Schlüssel**
+
+> **Wichtig:** Der private Schlüssel ``id_ed25519`` darf **niemals weitergegeben oder auf GitHub hochgeladen** werden. Auf GitHub wird ausschließlich der öffentliche Schlüssel ``id_ed25519.pub`` hinterlegt.
+
+**3. SSH-Schlüssel zum ``ssh-agent`` hinzufügen**
+
+Unter **Linux, macOS oder Git Bash** starten Sie zunächst den ``ssh-agent`` und fügen anschließend den privaten Schlüssel hinzu:
+
+```bash
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+```
+
+Unter **Windows PowerShell** kann der OpenSSH-Agent stattdessen folgendermaßen gestartet werden:
+
+```powershell
+Get-Service -Name ssh-agent | Set-Service -StartupType Manual
+Start-Service ssh-agent
+ssh-add $env:USERPROFILE\.ssh\id_ed25519
+```
+
+> Unter Windows müssen die ersten beiden Befehle gegebenenfalls einmalig in einer PowerShell mit Administratorrechten ausgeführt werden. Das Hinzufügen des Schlüssels mit ``ssh-add`` kann anschließend in einer normalen PowerShell erfolgen.
+
+**4. Öffentlichen SSH-Schlüssel bei GitHub hinterlegen**
+
+Lassen Sie sich den öffentlichen Schlüssel im Terminal anzeigen:
+
+```bash
+cat ~/.ssh/id_ed25519.pub
+```
+
+Unter Windows PowerShell funktioniert alternativ:
+
+```powershell
+Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub
+```
+
+Kopieren Sie den vollständigen ausgegebenen Schlüssel und öffnen Sie auf GitHub:
+
+``Settings`` → ``SSH and GPG keys`` → ``New SSH key``
+
+Vergeben Sie einen eindeutigen Namen für das Gerät, beispielsweise ``Arbeitslaptop``, wählen Sie als Key-Typ ``Authentication Key`` und fügen Sie den kopierten **öffentlichen Schlüssel** ein.
+
+**5. Verbindung zu GitHub testen**
+
+```bash
+ssh -T git@github.com
+```
+
+Beim ersten Verbindungsaufbau kann eine Abfrage erscheinen, ob dem GitHub-Host vertraut werden soll. Prüfen Sie dabei den angezeigten Fingerprint anhand der [von GitHub veröffentlichten SSH-Key-Fingerprints](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints) und bestätigen Sie die Verbindung anschließend.
+
+Bei erfolgreicher Einrichtung meldet GitHub, dass die Authentifizierung mit Ihrem Benutzernamen erfolgreich war.
+
+Danach können HisQu-Repositorien über die unter ``Code`` → ``SSH`` angezeigte URL geklont werden:
+
+```bash
+git clone git@github.com:HisQu/<repository-name>.git
+```
+
+> Die Einrichtung des SSH-Schlüssels ist pro Gerät grundsätzlich nur einmal nötig. Für weitere Repositorien kann anschließend derselbe hinterlegte Schlüssel verwendet werden.
+
 ---
 
 ## **2. Editable Installs & `pyproject.toml`**
@@ -576,4 +680,3 @@ HisQu-spezifische Git-Themen sind in einem eigenen Guide beschrieben:
        **Fedora:** sudo dnf install git -y
        **Arch/ Manjaro:** sudo pacman -S git
        **openSUSE:** sudo zypper install git
-
